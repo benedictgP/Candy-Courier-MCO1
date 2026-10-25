@@ -30,22 +30,23 @@ public class XP{
 		//setting the base value needed to reach the next rank
 		switch(currentRank){
 			case 0: 
-				this.neededXP -= this.totalXP;
+				this.neededXP = 100 - this.totalXP; break;
 			case 1: 
-				this.neededXP = 500 - this.totalXP;
+				this.neededXP = 500 - this.totalXP; break;
 			case 2: 
-				this.neededXP = 1400 - this.totalXP;
+				this.neededXP = 1400 - this.totalXP; break;
 			case 3: 
-				this.neededXP = 3000 - this.totalXP;
+				this.neededXP = 3000 - this.totalXP; break;
 			case 4: 
-				this.neededXP = 5500 - this.totalXP;
+				this.neededXP = 5500 - this.totalXP; break;
 			case 5: 
-				System.out.println("Accumulated All XP!");
+				this.neededXP = 0;
+				System.out.println("Accumulated All XP!"); break;
 			default:
-				System.out.println("Invalid Star Rank Status");
+				System.out.println("Invalid Star Rank Status"); break;
 		}
-
-		System.out.println("Needed XP updated");
+		if (currentRank < 5)
+			System.out.println(this.neededXP + "XP needed to reach next rank!!");
 	}
 
 }
