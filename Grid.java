@@ -1,5 +1,5 @@
 public class Grid {
-    public void drawGrid(int rank){
+    public void drawGrid(int currentRank){
 
         // draw the grid
         // let r be rows, c be columns
@@ -12,31 +12,31 @@ public class Grid {
                 } 
                 //for rank 1
                 else if(r >= 3 && r <= 11 && c >= 3 && c <= 11){
-                    if(rank >= 1)
+                    if(currentRank >= 1)
                         System.out.print("1  ");
                     else
-                        System.out.print("/  ");
+                        System.out.print("X  ");
                 }
                 //for rank 2
                 else if(r >= 2 && r <= 12 && c >= 2 && c <= 12){
-                    if(rank >= 2)
+                    if(currentRank >= 2)
                         System.out.print("2  ");
                     else
-                        System.out.print("/  ");
+                        System.out.print("X  ");
                 }
                 //for rank 3
                 else if(r >= 1 && r <= 13 && c >= 1 && c <= 13){
-                    if(rank >= 3)
+                    if(currentRank >= 3)
                         System.out.print("3  ");
                     else
-                        System.out.print("/  ");
+                        System.out.print("X  ");
                 }
                 //for rank 4
                 else if(r >= 0 && r <= 14 && c >= 0 && c <= 14){
-                    if(rank >= 4)
+                    if(currentRank >= 4)
                         System.out.print("4  ");
                     else
-                        System.out.print("/  ");
+                        System.out.print("X  ");
                 }
             }
             System.out.println();
