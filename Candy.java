@@ -1,23 +1,25 @@
+import java.util.ArrayList;
+
 public class Candy{
-    private CandyType[] candyTypes;
+	private String name;
+	private ArrayList<String> Flavors;
 
-    public Candy(){
-        String[] flavors = {"Ube", "Mango", "Macapuno", "Pandan", "Tablea", "Jackfruit", "Durian"};
-        
-        this.candyTypes = new CandyType[] {
-            new CandyType("Candy Corn", flavors),
-            new CandyType("Lollipop", flavors),
-            new CandyType("Gummy", flavors),
-            new CandyType("Marshmallow", flavors),
-            new CandyType("Pastillas", flavors),
-            new CandyType("Candy Cane", flavors),
-            new CandyType("Yema", flavors),
-            new CandyType("Polvoron", flavors)
-            
-        };
-    }
+	public Candy(String name){
+		this.name = name;
+		this.Flavors = new ArrayList<String>();
+	}
 
-    public CandyType[] getCandyTypes(){
-        return candyTypes;
-    }
+	public void addFlavor(String flavor){
+		this.Flavors.add(flavor);
+	}
+
+	public void addAllFlavors(String... allFlavors){
+		for(String f : allFlavors){
+			this.Flavors.add(f);
+		}
+	}
+
+	public ArrayList<String> getFlavors(){
+		return this.Flavors;
+	}
 }
