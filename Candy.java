@@ -4,20 +4,47 @@ public class Candy{
 	private String name;
 	private String symbol;
 	private ArrayList<String> flavors;
-	
 
-	public Candy(String name){
+
+	public Candy(String name, String symbol, String... flavors){
 		this.name = name;
-		this.Flavors = new ArrayList<String>();
-	}
-	
-	public void addAllFlavors(String... allFlavors){
-		for(String f : allFlavors){
-			this.Flavors.add(f);
+		this.symbol = symbol;
+		this.flavors = new ArrayList<String>();
+
+		for(String f : flavors){
+			this.flavors.add(f);
 		}
 	}
 
-	public ArrayList<String> getFlavors(){
-		return this.Flavors;
+	public Candy(String name, String symbol){
+		this.name = name;
+		this.symbol = symbol;
 	}
+
+	public String getName(){
+		return name;
+	}
+
+	public String getSymbol(){
+		return symbol;
+	}
+
+	public ArrayList<String> getFlavors(){
+		return this.flavors;
+	}
+
+	public void addFlavor(String flavor){
+		this.flavors.add(flavor);
+	}
+
+	public void addAllFlavors(String... allFlavors){
+		for(String f : allFlavors){
+			this.flavors.add(f);
+		}
+	}
+
+	
+
+
+	
 }
