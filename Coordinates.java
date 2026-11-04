@@ -2,13 +2,18 @@ public class Coordinates{
     //store the coordinates in 2d arrays
     private int[] position;
 
-    public Coordinates(int[] position){
+    public Coordinates(int... position){
         this.position = position;
     }
     
     //will be used for player coordinate, houses coordinates
     public int[] getPosition(){
         return position;
+    }
+
+    //set the coordinates 
+    public void setPosition(int... position){
+        this.position = position;
     }
 
     //handles and updates the coordinates of the player
