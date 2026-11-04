@@ -2,17 +2,15 @@ import java.util.Random;
 import java.util.ArrayList;
 
 public class FactoryGrid{
-    private ArrayList<String> candySymbols;
-    private String[][] candies = new String[10][10];
+    private ArrayList<Candy> availableCandies;
+    private Candy[][] candies = new Candy[10][10];
+    private String[][] flavors = new String[10][10];
     private Random rand = new Random();
+    private int lastDay = -1; // Initialize lastDay to -1 to start the random spawning of candies on the first day
 
-    public FactoryGrid(String... candySymbols){
-        this.candySymbols = new ArrayList<String>();
-
-        for(String symbol : candySymbols){
-            this.candySymbols.add(symbol);
-        }
-}
+    public FactoryGrid(ArrayList<Candy> availableCandies){
+        this.availableCandies = availableCandies;
+    }
     //check first the rank, and the tiles that the candy will spawn from
     public int insideOfRank(int row, int col){
         if(row <= 5 && col <= 5){
@@ -31,38 +29,72 @@ public class FactoryGrid{
 
     public void spawnCandy(int currentRank){
         // chance to spawn candy
-        int i = rand.nextInt(candySymbols.size());  //checks which candy to try
+        int i = rand.nextInt(availableCandies.size());  //checks which candy to try
         int row = rand.nextInt(10); // 10 for 10x10 grid
         int col = rand.nextInt(10);
 
         //if tile is empty and the tile is within the current rank, spawn candy
         if(insideOfRank(row, col) <= currentRank && candies[row][col] == null){
-            candies[row][col] = candySymbols.get(i);
+            //randomize a candy from the available candies
+            Candy chosenCandy = availableCandies.get(i);
+            candies[row][col] = chosenCandy;
+
+            // Randomly select a flavor for the candy
+            ArrayList<String> candyFlavors = chosenCandy.getFlavors();
+            if(candyFlavors.size() > 0){
+                flavors[row][col] = candyFlavors.get(rand.nextInt(candyFlavors.size()));
+            }
         }
     }
 
+    //give every flavor a code
+    public String flavorCode(String flavor){
+        switch(flavor){
+            case "Ube": return "U";
+            case "Mango": return "M";
+            case "Macapuno": return "Mc";
+            case "Pandan": return "P";
+            case "Tablea": return "T";
+            case "Jackfruit": return "J";
+            case "Durian": return "D";
+            default: return "X"; // Unknown flavor
+        }
+    }
+
+    //create a padding to make the design consistent
+    public void printCell(String symbol){
+        String result = symbol;
+
+        //add spaces until reaches a limit
+        //longest possible candy symbol => Pa.Mc (Pastillas Macapuno)
+        while(result.length() < 6){
+            result += " ";
+        }
+        System.out.print(result);
+    }
+
     //print the each tile, checks if there is a candy already or not
-    
-public void drawTile(String number, int row, int col){
+    public void drawTile(String number, int row, int col){
         String symbol = number;
 
         //if there is a candy in the tile, assign the candy to the symbol
         if(candies[row][col] != null){
-            symbol = candies[row][col];
+            symbol = candies[row][col].getSymbol();
         }
 
-        if(symbol.length() == 1){
-            System.out.print(symbol + "  ");
-        }else{
-            System.out.print(symbol + " ");
+        if(flavors[row][col] != null){
+            symbol += "." + flavorCode(flavors[row][col]);
         }
+        
+        //call the print cell for the spaces
+        printCell(symbol);
     }
-    public void drawFactoryGrid(int currentRank){
 
-        int MAX_GRID = 100;
-
-        for (int i = 0; i < MAX_GRID; i++){
-            spawnCandy(currentRank);
+    public void drawFactoryGrid(int currentRank, int currentDay){
+        //refresh the grid if the day has changed (it will refresh in the first day as well)
+        if(currentDay != lastDay){
+            refreshGrid(currentRank);   //call the method
+            lastDay = currentDay;   //update the last day to the current day after refreshing the grid
         }
         
         // draw the factory grid
@@ -75,26 +107,60 @@ public void drawTile(String number, int row, int col){
                     if(currentRank >= 1)
                         drawTile("1", r, c);
                     else
-                        System.out.print("X  ");
+                        printCell("X");
                 }else if(r <= 7 && c <= 7){
                     if(currentRank >= 2)
                         drawTile("2", r, c);
                     else
-                        System.out.print("X  ");
+                        printCell("X");
                 }else if(r <= 8 && c <= 8){
                     if(currentRank >= 3)
                         drawTile("3", r, c);
                     else
-                        System.out.print("X  ");
+                        printCell("X");
                 }else if(r <= 9 && c <= 9){
                     if(currentRank >= 4)
                         drawTile("4", r, c);
                     else
-                        System.out.print("X  ");
+                        printCell("X");
                 }
             }
             System.out.println();
             System.out.println();
         }
+    }
+
+    public Candy getCandy(int row, int col){
+        return candies[row][col];
+    }
+
+    public String getFlavor(int row, int col){
+        return flavors[row][col];
+    }
+
+    public void refreshGrid(int currentRank){
+        int MAX_GRID = 100;
+
+        //call the clear grid method
+        clearGrid();    //call the method to wipe out the grid
+        for(int i = 0; i < MAX_GRID; i++){
+            spawnCandy(currentRank);
+        }
+    }
+
+    //wipe out the grid (to be called)
+    public void clearGrid(){
+        for(int i = 0; i < row; i++){
+            for(int j = 0; j < col; j++){
+                    candies[i][j] = null;
+                    flavors[i][j] = null;
+            }
+        }
+    }
+
+    //remove a candy from a tile if candy is picked
+    public void clearTile(int row, int col){
+        candies[row][col] = null;
+        flavors[row][col] = null;
     }
 }
