@@ -9,14 +9,31 @@ public class FactoryGrid{
         this.candySymbols = candySymbols;
     }
 
-    public void spawnCandy(){
-        // chance to spawn candy
-        int row = rand.nextInt(5);
-        int col = rand.nextInt(5);
+    //check first the rank, and the tiles that the candy will spawn from
+    public int insideOfRank(int row, int col){
+        if(row <= 5 && col <= 5){
+            return 0;
+        }else if(row <= 6 && col <= 6){
+            return 1;
+        }else if(row <= 7 && col <= 7){
+            return 2;
+        }else if(row <= 8 && col <= 8){
+            return 3;
+        }else if(row <= 9 && col <= 9){
+            return 4;
+        }
+        return -1;  //if invalid
+    }
 
-        //if tile is empty, spawn a candy
-        if(candies[row][col] == null){
-            candies[row][col] = candySymbols[rand.nextInt(candySymbols.length)];
+    public void spawnCandy(int currentRank){
+        // chance to spawn candy
+        int i = rand.nextInt(candySymbols.length);  //checks which candy to try
+        int row = rand.nextInt(10); // 10 for 10x10 grid
+        int col = rand.nextInt(10);
+
+        //if tile is empty and the tile is within the current rank, spawn candy
+        if(insideOfRank(row, col) <= currentRank && candies[row][col] == null){
+            candies[row][col] = candySymbols[i];
         }
     }
 
