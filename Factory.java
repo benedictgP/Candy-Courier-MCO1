@@ -1,23 +1,29 @@
+import java.util.ArrayList;
+
 public class Factory{
 	private String name;
-	private int Introduced_At_Rank;
+	private int introduced_At_Rank;
 	private Coordinates coordinates;
-	private Candy availCandy;
+	private ArrayList<Candy> availableCandies;
 
 
-	public Factory(String name, int Introduced_At_Rank, Coordinates coordinates,
-					Candy availCandy){
+	public Factory(String name, int introduced_At_Rank, int... position){
 		this.name = name;
-		this.Introduced_At_Rank = Introduced_At_Rank;
-		this.coordinates = coordinates;
-		this.availCandy = availCandy;
-	}
-
-	public void setAvailCandy(Candy availCandy){
-		this.availCandy = availCandy;
+		this.introduced_At_Rank = introduced_At_Rank;
+		this.coordinates = new Coordinates(position);
+		this.availableCandies = new ArrayList<Candy>();
 	}
 
 	public int[] getCoordinates(){
 		return coordinates.getPosition();
 	}
+
+	//example on how to call, factory.addAvailableCandies(new Lollipop(), new CandyCorn());
+	public void setAvailableCandies(Candy... availableCandies){
+		for (Candy candy : availableCandies){
+			this.availableCandies.add(candy);
+		}
+	}
+
+
 }
