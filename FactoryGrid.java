@@ -1,14 +1,18 @@
 import java.util.Random;
+import java.util.ArrayList;
 
 public class FactoryGrid{
-    private String[] candySymbols;
+    private ArrayList<String> candySymbols;
     private String[][] candies = new String[10][10];
     private Random rand = new Random();
 
-    public FactoryGrid(String[] candySymbols){
-        this.candySymbols = candySymbols;
-    }
+    public FactoryGrid(String... candySymbols){
+        this.candySymbols = new ArrayList<String>();
 
+        for(String symbol : candySymbols){
+            this.candySymbols.add(symbol);
+        }
+}
     //check first the rank, and the tiles that the candy will spawn from
     public int insideOfRank(int row, int col){
         if(row <= 5 && col <= 5){
@@ -27,18 +31,19 @@ public class FactoryGrid{
 
     public void spawnCandy(int currentRank){
         // chance to spawn candy
-        int i = rand.nextInt(candySymbols.length);  //checks which candy to try
+        int i = rand.nextInt(candySymbols.size());  //checks which candy to try
         int row = rand.nextInt(10); // 10 for 10x10 grid
         int col = rand.nextInt(10);
 
         //if tile is empty and the tile is within the current rank, spawn candy
         if(insideOfRank(row, col) <= currentRank && candies[row][col] == null){
-            candies[row][col] = candySymbols[i];
+            candies[row][col] = candySymbols.get(i);
         }
     }
 
     //print the each tile, checks if there is a candy already or not
-    public void drawTile(String number, int row, int col){
+    
+public void drawTile(String number, int row, int col){
         String symbol = number;
 
         //if there is a candy in the tile, assign the candy to the symbol
@@ -52,9 +57,14 @@ public class FactoryGrid{
             System.out.print(symbol + " ");
         }
     }
-
     public void drawFactoryGrid(int currentRank){
 
+        int MAX_GRID = 100;
+
+        for (int i = 0; i < MAX_GRID; i++){
+            spawnCandy(currentRank);
+        }
+        
         // draw the factory grid
         // let r be rows, c be columns
         for (int r = 0; r < 10; r++) {
