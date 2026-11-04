@@ -6,8 +6,9 @@ public class FactoryGrid{
     private Candy[][] candies = new Candy[10][10];
     private String[][] flavors = new String[10][10];
     private Random rand = new Random();
-    private int lastDay = -1; // Initialize lastDay to -1 to start the random spawning of candies on the first day
-
+    private int lastDay;
+    private boolean isGridFilled = false;    //initialize to false for every day
+    
     public FactoryGrid(ArrayList<Candy> availableCandies){
         this.availableCandies = availableCandies;
     }
@@ -92,9 +93,10 @@ public class FactoryGrid{
 
     public void drawFactoryGrid(int currentRank, int currentDay){
         //refresh the grid if the day has changed (it will refresh in the first day as well)
-        if(currentDay != lastDay){
+        if(!isGridFilled || currentDay != lastDay){
             refreshGrid(currentRank);   //call the method
-            lastDay = currentDay;   //update the last day to the current day after refreshing the grid
+            lastDay = currentDay;       //once candy has been spawned, stop spawning already, and consider it the next day
+            isGridFilled = true;        //change the boolean value
         }
         
         // draw the factory grid
