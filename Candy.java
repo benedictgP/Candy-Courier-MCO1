@@ -19,6 +19,7 @@ public class Candy{
 	public Candy(String name, String symbol){
 		this.name = name;
 		this.symbol = symbol;
+		this.flavors = new ArrayList<String>();
 	}
 
 	public String getName(){
