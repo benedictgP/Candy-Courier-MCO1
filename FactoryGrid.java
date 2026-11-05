@@ -1,17 +1,21 @@
 import java.util.Random;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class FactoryGrid{
     private ArrayList<Candy> availableCandies;
+    private ArrayList<Coordinates> candyCoordinatesList;
+
     private Candy[][] candies = new Candy[10][10];
-    private String[][] flavors = new String[10][10];
     private Random rand = new Random();
     private int lastDay = 0;
     private boolean isGridFilled = false;    //initialize to false for every day
     
     public FactoryGrid(ArrayList<Candy> availableCandies){
         this.availableCandies = availableCandies;
+        this.candyCoordinatesList = new ArrayList<Coordinates>();
     }
+
     //check first the rank, and the tiles that the candy will spawn from
     public int insideOfRank(int row, int col){
         if(row <= 5 && col <= 5){
@@ -28,23 +32,42 @@ public class FactoryGrid{
         return -1;  //if invalid
     }
 
+    //add the coordinates of spawned candies into a list
+    public void addCoordinates(int row, int col){
+        Coordinates tempCoordinates = new Coordinates(row,col);
+        candyCoordinatesList.add(tempCoordinates);
+    }
+
+    //prints all the current coordinates 
+    public void printAllCoordinates(){
+        for(Coordinates c : this.candyCoordinatesList){
+            System.out.print(Arrays.toString(c.getPosition()) + " ");
+        }
+    }
+
     public void spawnCandy(int currentRank){
         // chance to spawn candy
-        int i = rand.nextInt(availableCandies.size());  //checks which candy to try
+        int i = rand.nextInt(availableCandies.size());  //checks which candy to select
         int row = rand.nextInt(10); // 10 for 10x10 grid
         int col = rand.nextInt(10);
+        String flavor = null;
 
         //if tile is empty and the tile is within the current rank, spawn candy
         if(insideOfRank(row, col) <= currentRank && candies[row][col] == null){
             //randomize a candy from the available candies
             Candy chosenCandy = availableCandies.get(i);
-            candies[row][col] = chosenCandy;
-
+            
             // Randomly select a flavor for the candy
             ArrayList<String> candyFlavors = chosenCandy.getFlavors();
+
             if(candyFlavors.size() > 0){
-                flavors[row][col] = candyFlavors.get(rand.nextInt(candyFlavors.size()));
+                flavor = candyFlavors.get(rand.nextInt(candyFlavors.size()));
+                chosenCandy.setSelectedFlavor(flavor);
             }
+
+            candies[row][col] = chosenCandy;
+            addCoordinates(row,col); //add the respective coordinates of candies 
+             
         }
     }
 
@@ -62,6 +85,17 @@ public class FactoryGrid{
         }
     }
 
+    private String groupSymbols(int row, int col){
+        Candy c = candies[row][col];
+        String groupSymbols = null;
+
+        if(c.getSelectedFlavor() != null){
+            groupSymbols = c.getSymbol() + "." + c.getSelectedFlavor();
+            return groupSymbols;
+        }
+        return groupSymbols;
+    }
+
     //create a padding to make the design consistent
     public void printCell(String symbol){
         String result = symbol;
@@ -77,23 +111,22 @@ public class FactoryGrid{
     //print the each tile, checks if there is a candy already or not
     public void drawTile(String number, int row, int col){
         String symbol = number;
-
+        String flavor;
+        
         //if there is a candy in the tile, assign the candy to the symbol
         if(candies[row][col] != null){
             symbol = candies[row][col].getSymbol();
+            flavor = candies[row][col].getSelectedFlavor();
+            
+            if(flavor != null){
+                symbol = symbol + "." + flavorCode(flavor);
+            }
         }
-
-        if(flavors[row][col] != null){
-            symbol += "." + flavorCode(flavors[row][col]);
-        }
-        
         //call the print cell for the spaces
         printCell(symbol);
     }
 
     public void drawFactoryGrid(int currentRank, int currentDay){
-
-        
         //refresh the grid if the day has changed (it will refresh in the first day as well)
         if(!isGridFilled || currentDay != lastDay){
             refreshGrid(currentRank);   //call the method
@@ -132,24 +165,28 @@ public class FactoryGrid{
             System.out.println();
             System.out.println();
         }
+
+        printAllCoordinates();
     }
 
     public Candy getCandy(int row, int col){
         return candies[row][col];
     }
 
-    public String getFlavor(int row, int col){
-        return flavors[row][col];
-    }
-
     public void refreshGrid(int currentRank){
-        int MAX_GRID = 100;
+        int MAX_GRID = 10;
 
         //call the clear grid method
         clearGrid();    //call the method to wipe out the grid
+        candyCoordinatesList.clear(); //clears up all the coordinates in the list
         for(int i = 0; i < MAX_GRID; i++){
             spawnCandy(currentRank);
         }
+    }
+
+    public void pickupCandiesMenu(){
+        System.out.println("List of Candies Available:");
+        //printAvailableCandyCoord();
     }
 
     //wipe out the grid (to be called)
@@ -157,7 +194,6 @@ public class FactoryGrid{
         for(int i = 0; i < 10; i++){
             for(int j = 0; j < 10; j++){
                     candies[i][j] = null;
-                    flavors[i][j] = null;
             }
         }
     }
@@ -165,6 +201,7 @@ public class FactoryGrid{
     //remove a candy from a tile if candy is picked
     public void clearTile(int row, int col){
         candies[row][col] = null;
-        flavors[row][col] = null;
-    }
+     }
+
+     //method to check if typed coordinate is equal to entered
 }
