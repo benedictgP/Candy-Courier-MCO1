@@ -6,7 +6,7 @@ public class FactoryGrid{
     private Candy[][] candies = new Candy[10][10];
     private String[][] flavors = new String[10][10];
     private Random rand = new Random();
-    private int lastDay;
+    private int lastDay = 0;
     private boolean isGridFilled = false;    //initialize to false for every day
     
     public FactoryGrid(ArrayList<Candy> availableCandies){
@@ -92,6 +92,8 @@ public class FactoryGrid{
     }
 
     public void drawFactoryGrid(int currentRank, int currentDay){
+
+        
         //refresh the grid if the day has changed (it will refresh in the first day as well)
         if(!isGridFilled || currentDay != lastDay){
             refreshGrid(currentRank);   //call the method
@@ -152,8 +154,8 @@ public class FactoryGrid{
 
     //wipe out the grid (to be called)
     public void clearGrid(){
-        for(int i = 0; i < row; i++){
-            for(int j = 0; j < col; j++){
+        for(int i = 0; i < 10; i++){
+            for(int j = 0; j < 10; j++){
                     candies[i][j] = null;
                     flavors[i][j] = null;
             }
