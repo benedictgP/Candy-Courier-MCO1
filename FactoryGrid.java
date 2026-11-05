@@ -1,6 +1,7 @@
 import java.util.Random;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Scanner;
 
 public class FactoryGrid{
     private ArrayList<Candy> availableCandies;
@@ -8,6 +9,8 @@ public class FactoryGrid{
 
     private Candy[][] candies = new Candy[10][10];
     private Random rand = new Random();
+    private Scanner sc = new Scanner(System.in);
+
     private int lastDay = 0;
     private boolean isGridFilled = false;    //initialize to false for every day
     
@@ -184,11 +187,6 @@ public class FactoryGrid{
         }
     }
 
-    public void pickupCandiesMenu(){
-        System.out.println("List of Candies Available:");
-        //printAvailableCandyCoord();
-    }
-
     //wipe out the grid (to be called)
     public void clearGrid(){
         for(int i = 0; i < 10; i++){
@@ -203,5 +201,75 @@ public class FactoryGrid{
         candies[row][col] = null;
      }
 
-     //method to check if typed coordinate is equal to entered
+    //picks up the candy at one coordinate represented in string
+    public Candy pickupAt(String inputCoord){
+        String[] parts = inputCoord.trim().split(",");
+
+        if(parts.length != 2){
+            System.out.println("Invalid format: " + inputCoord + "use (row,col)");
+            return null;
+        }
+
+        String rowEntry = parts[0].trim();
+        String colEntry = parts[1].trim();
+
+        if(!isNumber(rowEntry) || isNumber(colEntry)){
+            System.out.println("Coordinates must be whole numbers!");
+            return null;
+        }
+
+        int row = Integer.parseInt(rowEntry);
+        int col = Integer.parseInt(colEntry);
+
+        if(row >= 10 || col >= 10){
+            System.out.println("Coordinate entry is out of bounds");
+            return null;
+        }
+
+
+        Candy pickedCandy = candies[row][col];
+        if(pickedCandy == null){
+            System.out.println("No candy located in that  coordinate");
+            return null;
+        }
+
+        clearTile(row, col);
+        removeCoordinates(row,col);
+        return pickedCandy;
+    }
+
+    public Candy pickupCandy(){
+        System.out.print("Enter the coordinates of the candy you want to pickup (row,col):");
+        return pickupAt(sc.nextLine());
+    }
+
+
+    public ArrayList<Candy> pickupMultipleCandies(){
+        ArrayList<Candy> pickedCandies = new ArrayList<Candy>();
+        System.out.print("Enter the coordinates separated by spaces (row,col row,col ...):");
+
+        String[] candyCoordEntries = sc.nextLine().trim().split("\\s+");
+
+        for(String entry : candyCoordEntries){
+            Candy c = pickupAt(entry);
+
+            if(c != null){
+                pickedCandies.add(c);
+            }
+        }
+        return pickedCandies;
+    }
+
+    private boolean isNumber(String s){
+        for(int i = 0; i < s.length(); i++){
+            if(!Character.isDigit(s.charAt(i)))
+                return false;
+        }
+        return true;
+    }
+
+    private void removeCoordinates(int row, int col){
+        candyCoordinatesList.removeIf(c -> c.getPosition()[0] == row &&
+                                        c.getPosition()[1] == col);
+    }
 }
