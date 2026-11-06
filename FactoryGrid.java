@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.Scanner;
 
 public class FactoryGrid{
+    private final Inventory inventory;
     private ArrayList<Candy> availableCandies;
     private ArrayList<Coordinates> candyCoordinatesList;
 
@@ -14,7 +15,8 @@ public class FactoryGrid{
     private int lastDay = 0;
     private boolean isGridFilled = false;    //initialize to false for every day
     
-    public FactoryGrid(ArrayList<Candy> availableCandies){
+    public FactoryGrid(Inventory inventory, ArrayList<Candy> availableCandies){
+        this.inventory = inventory;
         this.availableCandies = availableCandies;
         this.candyCoordinatesList = new ArrayList<Coordinates>();
     }
@@ -176,22 +178,30 @@ public class FactoryGrid{
     public void printFactoryGridMenu(){
         System.out.print("List of ALl Candy Coordinates: ");
         printAllCoordinates();
+        System.out.println();
+        System.out.println();
+        
+        int pickupChoice = 0; 
 
-        System.out.print("How do you want to pickup the candies?:(1) Single (2)Multiple");
-        int pickupChoice = sc.nextInt();
+        do{
+            System.out.print("How do you want to pickup the candies? (1) Single (2) Multiple : ");
+            pickupChoice = sc.nextInt();
+            sc.nextLine();
+
+            if(pickupChoice != 1 && pickupChoice != 2)
+                System.out.println("Invalid choice!");
+                System.out.println();
+
+        }while(pickupChoice != 1 && pickupChoice != 2);
 
         switch (pickupChoice){
-            case 1: 
-                pickupCandy(inventory);
-                break;
-            case 2:
-                pickupMultipleCandies(inventory);
-                break;
-            default: 
-                System.out.println("Invalid choice, Enter the number of your choide (1) Single (2)Multiple"); 
-        }
-
-        
+                case 1: 
+                    pickupCandy(inventory); break;
+                case 2:
+                    pickupMultipleCandies(inventory); break;
+                default: 
+                    System.out.println("Invalid choice!"); 
+                }
     }
 
     public Candy getCandy(int row, int col){
@@ -199,7 +209,7 @@ public class FactoryGrid{
     }
 
     public void refreshGrid(int currentRank){
-        int MAX_GRID = 10;
+        int MAX_GRID = 100;
 
         //call the clear grid method
         clearGrid();    //call the method to wipe out the grid
@@ -235,7 +245,7 @@ public class FactoryGrid{
         String rowEntry = parts[0].trim();
         String colEntry = parts[1].trim();
 
-        if(!isNumber(rowEntry) || isNumber(colEntry)){
+        if(!isNumber(rowEntry) || !isNumber(colEntry)){
             System.out.println("Coordinates must be whole numbers!");
             return null;
         }
@@ -260,7 +270,7 @@ public class FactoryGrid{
     }
 
     public void pickupCandy(Inventory inventory){
-        System.out.print("Enter the coordinates of the candy you want to pickup (row,col):");
+        System.out.print("Enter the coordinates of the candy you want to pickup (row,col), do not include the parenthesis:");
         Candy pickedUpCandy = pickupAt(sc.nextLine());
 
         boolean doesCandyFit = inventory.canFitInInventory(pickedUpCandy);
