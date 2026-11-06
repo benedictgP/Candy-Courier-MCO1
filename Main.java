@@ -5,17 +5,26 @@ public class Main{
 	
 	public static void main(String[] args){
 
-	
+	Inventory p1_inventory = new Inventory();
 	
 	//setting up of factories and respective factory grid
 	Coordinates c_f1 = new Coordinates(0,6);
-	Factory f1 = new Factory("Factory1", 0, c_f1);
-	Candy candyCorn = new Candy("candyCorn", "Co");
-	Candy lollipop = new Candy("lollipop", "L", "Ube", "Mango", "Macapuno", "Pandan");
+	Factory f1 = new Factory("Factory1", 0, c_f1, p1_inventory);
+
+	Candy candyCorn = new Candy("Candy Corn", "Co");
+	Candy lollipop = new Candy("Lollipop", "L", "Ube", "Mango", "Macapuno", "Pandan");
+
+
 	f1.setAvailableCandies(candyCorn, lollipop);
 
-	FactoryGrid f1Grid = new FactoryGrid(f1.getAvailableCandies());
-	f1Grid.drawFactoryGrid(2, 1);
+	FactoryGrid f1Grid = f1.getFactoryGrid();
+	
+	f1Grid.drawFactoryGrid(0, 1);
+
+	p1_inventory.displayInventory();
+
+
+
 
 
 
