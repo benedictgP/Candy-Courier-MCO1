@@ -62,15 +62,19 @@ public class FactoryGrid{
             //randomize a candy from the available candies
             Candy chosenCandy = availableCandies.get(i);
             
-            // Randomly select a flavor for the candy
+            //create another object (a copy of the chosenCandy)
+            Candy candyPerTile = new Candy(chosenCandy.getName(), chosenCandy.getSymbol());
+
+            //obtain the available flavors of a candy
             ArrayList<String> candyFlavors = chosenCandy.getFlavors();
 
             if(candyFlavors.size() > 0){
+                // Randomly select a flavor for the candy
                 flavor = candyFlavors.get(rand.nextInt(candyFlavors.size()));
-                chosenCandy.setSelectedFlavor(flavor);
+                candyPerTile.setSelectedFlavor(flavor);
             }
 
-            candies[row][col] = chosenCandy;
+            candies[row][col] = candyPerTile;   //assign it to the copy
             addCoordinates(row,col); //add the respective coordinates of candies 
              
         }
