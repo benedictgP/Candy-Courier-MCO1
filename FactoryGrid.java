@@ -169,7 +169,29 @@ public class FactoryGrid{
             System.out.println();
         }
 
+            printFactoryGridMenu();
+    }
+
+
+    public void printFactoryGridMenu(){
+        System.out.print("List of ALl Candy Coordinates: ");
         printAllCoordinates();
+
+        System.out.print("How do you want to pickup the candies?:(1) Single (2)Multiple");
+        int pickupChoice = sc.nextInt();
+
+        switch (pickupChoice){
+            case 1: 
+                pickupCandy(inventory);
+                break;
+            case 2:
+                pickupMultipleCandies(inventory);
+                break;
+            default: 
+                System.out.println("Invalid choice, Enter the number of your choide (1) Single (2)Multiple"); 
+        }
+
+        
     }
 
     public Candy getCandy(int row, int col){
@@ -232,20 +254,28 @@ public class FactoryGrid{
             System.out.println("No candy located in that  coordinate");
             return null;
         }
-
         clearTile(row, col);
         removeCoordinates(row,col);
         return pickedCandy;
     }
 
-    public Candy pickupCandy(){
+    public void pickupCandy(Inventory inventory){
         System.out.print("Enter the coordinates of the candy you want to pickup (row,col):");
-        return pickupAt(sc.nextLine());
+        Candy pickedUpCandy = pickupAt(sc.nextLine());
+
+        boolean doesCandyFit = inventory.canFitInInventory(pickedUpCandy);
+
+        if(doesCandyFit){
+            inventory.accessInventory(pickedUpCandy);
+        }else if(doesCandyFit) {
+            System.out.println("Selected candy will not be picked up due to insufficent inventory capacity!");
+        }
     }
 
-
-    public ArrayList<Candy> pickupMultipleCandies(){
+    public void pickupMultipleCandies(Inventory inventory){
         ArrayList<Candy> pickedCandies = new ArrayList<Candy>();
+        boolean doesCandyFit;
+
         System.out.print("Enter the coordinates separated by spaces (row,col row,col ...):");
 
         String[] candyCoordEntries = sc.nextLine().trim().split("\\s+");
@@ -257,7 +287,14 @@ public class FactoryGrid{
                 pickedCandies.add(c);
             }
         }
-        return pickedCandies;
+
+        doesCandyFit = inventory.canFitInInventory(pickedCandies);
+        if(doesCandyFit){
+            inventory.accessInventory(pickedCandies);
+
+        }else if(doesCandyFit) {
+            System.out.println("Selected candy will not be picked up due to insufficent inventory capacity!");
+        }    
     }
 
     private boolean isNumber(String s){
