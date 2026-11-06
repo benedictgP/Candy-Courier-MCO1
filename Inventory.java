@@ -1,43 +1,79 @@
 import java.util.ArrayList;
 
 public class Inventory{
-	private ArrayList<Integer> inventory;
+	private ArrayList<Candy> inventory;
 	private int capacity;
 
-	public Inventory(ArrayList<Integer> inventory){
-		this.inventory = new ArrayList<Integer>();
+	public Inventory(){
+		this.inventory = new ArrayList<Candy>();
 		this.capacity = 20;
 
 		inventory.ensureCapacity(capacity);
 	}
 
-	public void accessInventory(){
-		int currentCapacity = 0;
+	//check if the candy will fit in the inventory
+	public boolean canFitInInventory(Candy candy){
+		int candyCount = 0;
+		int currentCandyCount = this.inventory.size();
+		boolean doesCandyFit = true;
 
-		do{
+		if(candy != null){
+			candyCount++;
+		}
 
-			//condition if the factory tile is not empty/ has a candy
-			//candy will be collected through add()
-
-		System.out.println("Player Inventory is updated!");	
-
-		}while(currentCapacity <= this.capacity);
-
-	System.out.println("Player Inventory is full!");
+		if(currentCandyCount + candyCount > this.capacity){
+			return false;
+		}else{
+			return true;
+		}
 	}
 
-	public void dropCandies(){
-		int currentCapacity = 0;
+	//check if a collection of candies will fit in the inventory
+	public boolean canFitInInventory(ArrayList<Candy> candies){
+		int candyCount = 0;
+		int currentCandyCount = this.inventory.size();
+		boolean doesCandyFit = true;
 
-		do{
+		candyCount = candies.size();
 
-			//loop condition in which candy will be dropped through remove()
+		if(currentCandyCount + candyCount > this.capacity){
+			return false;
+		}else{
+			return true;
+		}
+	}
+
+	
+	public void accessInventory(Candy candy){
+		inventory.add(candy);
 
 		System.out.println("Player Inventory is updated!");	
+	}
 
-		}while(currentCapacity <= this.capacity);
 
-	System.out.println("Player Inventory is Empty!");
+	public void accessInventory(ArrayList<Candy> Candies){
+		int currentCapacity = 0;
+
+		for (Candy newCandy : Candies){
+			this.inventory.add(newCandy);
+		}
+		System.out.println("Player Inventory is updated!");	
+	}
+
+
+	public void dropCandies(Candy candy){
+		inventory.remove(candy);
+
+		System.out.println("Player Inventory is updated!");	
+	}
+
+	public void removeCandies(ArrayList<Candy> Candies){
+		int currentCapacity = 0;
+
+		for (Candy newCandy : Candies){
+			this.inventory.add(newCandy);
+		}
+		System.out.println("Player Inventory is updated!");	
 	}
 
 
@@ -65,9 +101,13 @@ public class Inventory{
 	public void displayInventory(){
 
 		System.out.println("You picked up the following candies");
-		//print all candies in the inventory
+
+		int i = 1;
+		for (Candy acquiredCandy : inventory){
+			System.out.println(i + ". " + acquiredCandy.getName());
+			i++;
+		}
 
 	}
-
 
 }
