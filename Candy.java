@@ -1,11 +1,12 @@
 import java.util.ArrayList;
 
 public class Candy{
-	private String name;
+	private String name;  
 	private String symbol;
-	private ArrayList<String> flavors;
+	private ArrayList<String> flavors; //stores the different flavors of the candy
+	private String selectedFlavor; //stores the actual flavor of this candy
 
-
+	
 	public Candy(String name, String symbol, String... flavors){
 		this.name = name;
 		this.symbol = symbol;
@@ -34,6 +35,15 @@ public class Candy{
 		return this.flavors;
 	}
 
+	public String getSelectedFlavor(){
+		return this.selectedFlavor;
+	}
+
+	public void setSelectedFlavor(String selectedFlavor){
+		this.selectedFlavor = selectedFlavor;
+	}
+
+	/*
 	public void addFlavor(String flavor){
 		this.flavors.add(flavor);
 	}
@@ -43,6 +53,7 @@ public class Candy{
 			this.flavors.add(f);
 		}
 	}
+	*/
 
 	
 
