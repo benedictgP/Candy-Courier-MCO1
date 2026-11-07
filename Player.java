@@ -18,6 +18,10 @@ public class Player{
 		return name;
 	}
 
+	public XP getXp(){
+		return xp;
+	}
+
 	public int getStarRank(){
 		return starRank;
 	}
