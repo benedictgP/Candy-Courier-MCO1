@@ -39,4 +39,33 @@ public class Factory{
 	public FactoryGrid getFactoryGrid(){
 		return factoryGrid;
 	}
+
+	//called when player moved to a factory tile
+	public void pickingUpCandies(int currentRank, int currentDay){
+		Scanner sc = new Scanner(System.in);
+		boolean stillPicking = true;
+
+		System.out.print("You arrived at " + name + ", enter? [Y/N]: ");
+		String enter = sc.nextLine().trim();
+
+		if(enter.equalsIgnoreCase("Y")){
+			while(stillPicking){
+				//call the factoryGrid to draw the grid and do other process
+				factoryGrid.drawFactoryGrid(currentRank, currentDay);
+
+				System.out.println();
+				System.out.print("Do you wish to continue picking candies? [Y/N]: ");
+				String choice = sc.nextLine().trim();
+
+				if(choice.equalsIgnoreCase("Y")){
+					stillPicking = true;
+				}else{
+					stillPicking = false;
+					System.out.println("Exiting factory...");
+				}
+			}
+		}else{
+			System.out.println("You chose not to enter the factory.");
+		}		
+	}
 }
