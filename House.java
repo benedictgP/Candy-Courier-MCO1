@@ -126,6 +126,17 @@ public class House{
         return introduced_At_Rank;
     }
 
+    //checks if the names and flavors (if there are any) matches
+    //returns true if yes, otherwise false
+    private boolean isMatch(Candy candyInInv, Candy requiredCandy){
+        boolean nameMatch = candyInInv.getName().equalsIgnoreCase(requiredCandy.getName());
+
+        boolean flavorMatch = requiredCandy.getSelectedFlavor() == null || 
+                                requiredCandy.getSelectedFlavor().equalsIgnoreCase(candyInInv.getSelectedFlavor());
+        
+        return nameMatch && flavorMatch;
+    }
+
     //checks first if there is a sufficient candy, but does NOT remove candies from
     //inventory
     public boolean hasSufficientCandies(Inventory inventory){
@@ -138,37 +149,23 @@ public class House{
 
         for(int i = 0; i < requiredCandies.size() && orderSuccessful; i++){
             Candy requiredCandy = requiredCandies.get(i);   //get the candies from the order
-            Candy matchedToInv = null; //set to nothing first, placeholder for the candy in inventory
             int foundIndex = -1;
             boolean foundMatch = false;
 
             for(int j = 0; j < tempInv.size() && !foundMatch; j++){
-                Candy candyInInv = tempInv.get(j);
-
-                //compare the name of the candy in inventory to the required candy
-                boolean nameMatch = candyInInv.getName().equalsIgnoreCase(requiredCandy.getName());
-
-                //this checks if, candy has no flavor at all OR if they do,
-                //the flavors are the same
-                boolean flavorMatch = (candyInInv.getSelectedFlavor() == null && requiredCandy.getSelectedFlavor() == null) ||
-                                        (candyInInv.getSelectedFlavor() != null && candyInInv.getSelectedFlavor() != null && 
-                                        candyInInv.getSelectedFlavor().equalsIgnoreCase(requiredCandy.getSelectedFlavor()));
-
-                if(nameMatch && flavorMatch){
-                    matchedToInv = candyInInv;
+                if(isMatch(tempInv.get(j), requiredCandy)){
                     foundIndex = j;
-                    foundMatch = true;  //since its true, stops the loop
+                    foundMatch = true;
                 }
+            }
 
-                //if inventory has the candy
-                if(matchedToInv != null){
-                    tempInv.remove(foundIndex);
-                }else{
-                    orderSuccessful = false;    //missing a candy
-                }
-            }   
+            //if inventory has the candy
+            if(foundMatch){
+                tempInv.remove(foundIndex);
+            }else{
+                orderSuccessful = false;    //missing a candy
+            }
         }
-
         return orderSuccessful;
     }
 
@@ -179,7 +176,6 @@ public class House{
         //check first if this house is already accomplished
         if(this.isAccomplished){
             System.out.println("You have already delivered candies in this house.");
-            isSuccessful = true;
         }else{
             //checks if there is sufficient candy in the inventory
             boolean hasEnough = hasSufficientCandies(inventory);
@@ -207,15 +203,8 @@ public class House{
 
                         //run through inventory for each required candy (check if there is match as well)
                         for(int i = 0; i < tempInvForDrop.size() && !foundMatch; i++){
-                            Candy candyInInv = tempInvForDrop.get(i);   //
-
-                            //match the name and flavor of candies (if there are any)
-                            boolean nameMatch = candyInInv.getName().equalsIgnoreCase(requiredCandy.getName());
-                            boolean flavorMatch = (candyInInv.getSelectedFlavor() == null && requiredCandy.getSelectedFlavor() == null) ||
-                                        (candyInInv.getSelectedFlavor() != null && candyInInv.getSelectedFlavor() != null && 
-                                        candyInInv.getSelectedFlavor().equalsIgnoreCase(requiredCandy.getSelectedFlavor()));
-
-                            if(nameMatch && flavorMatch){
+                            Candy candyInInv = tempInvForDrop.get(i);
+                            if(isMatch(tempInvForDrop.get(i), requiredCandy)){
                                 tempDrop.add(candyInInv);   //add the candies here to be dropped later in inventory
                                 foundIndex = i;
                                 foundMatch = true;  //stops the loop
@@ -242,8 +231,6 @@ public class House{
                     System.out.println("You chose not to deliver.");
                     isSuccessful = false;
                 }
-
-                sc.close();
             }
             else{
                 //insufficient candies
@@ -254,3 +241,4 @@ public class House{
         return isSuccessful;
     }
 }
+
