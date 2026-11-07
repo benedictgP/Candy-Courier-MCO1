@@ -84,7 +84,7 @@ public class House{
     private Candy createCandy(String name){
         switch (name){
             case "CandyCorn":
-                return  new Candy("Candy Corn", "Co");
+                return  new Candy("CandyCorn", "Co");
             case "Gummy":
                 return  new Candy("Gummy", "L");
             case "Lollipop":
