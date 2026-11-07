@@ -23,7 +23,7 @@ public class ViewOrders{
                     }
                 }
             }
-            System.out.println("\nExperience Points: " + houses[i].getExp());
+            System.out.println("\nExperience Points: " + houses[i].getToBeCollectedXP());
             System.out.println();
             }
             
