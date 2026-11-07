@@ -37,8 +37,8 @@ public class House{
         }
     }
 
-    public ArrayList<Candy> createCandyOrderList(){
-        ArrayList<Candy> candyOrderList = new ArrayList<Candy>();
+    public ArrayList<Candy> createCandyOrders(){
+        this.candyOrders = new ArrayList<Candy>();
         String[] parts = null;
         int quantity = 0;
         String name = null;
@@ -49,6 +49,7 @@ public class House{
             quantity = Integer.parseInt(parts[0]);          //quantity | candy type | flavor (if specified)
             name = parts[1];
             
+            flavor = null;
             if(parts.length == 3)
                 flavor = parts[2];
             
@@ -58,15 +59,15 @@ public class House{
                 if(flavor != null){
                     candy.setSelectedFlavor(flavor);
                 }
-                candyOrderList.add(candy);
+                this.candyOrders.add(candy);
             }
         }       
-        return candyOrderList;
+        return candyOrders;
     }
 
     public void printCandyOrders(){
         int i = 1;
-        for (Candy acquiredCandy : candyOrders){
+        for (Candy acquiredCandy : this.candyOrders){
 
             if(acquiredCandy.getSelectedFlavor() != null)
                 System.out.println(i + ". " + acquiredCandy.getName() + " " + acquiredCandy.getSelectedFlavor());
