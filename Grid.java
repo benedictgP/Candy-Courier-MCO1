@@ -1,117 +1,106 @@
+// Source code is decompiled from a .class file using FernFlower decompiler (from Intellij IDEA).
 public class Grid {
-    private House[] houses;
-    private Factory[] factories;
+   private House[] houses;
+   private Factory[] factories;
 
-    public Grid(House[] houses, Factory[] factories){
-        this.houses = houses;
-        this.factories = factories;
-    }
+   public Grid(House[] var1, Factory[] var2) {
+      this.houses = var1;
+      this.factories = var2;
+   }
 
-    public void drawGrid(int currentRank){
-
-        // draw the grid
-        // let r be rows, c be columns
-        for (int r = 0; r < 15; r++) {
-            for (int c = 0; c < 15; c++) {
-                
-                //for rank 0
-                if(r >= 4 && r <= 10 && c >= 4 && c <= 10){
-                    if(houseAt(r,c) != -1)
-                        System.out.print("H  ");
-                    else if(factoryAt(r,c) != -1)
-                        System.out.print("F  ");
-                    else if(r == 7 && c == 7)
-                        System.out.print("@  ");
-                    else
-                        System.out.print("0  ");
-                } 
-                //for rank 1
-                else if(r >= 3 && r <= 11 && c >= 3 && c <= 11){
-                    if(currentRank >= 1){
-                        if(houseAt(r,c) != -1)
-                            System.out.print("H  ");
-                        else if(factoryAt(r,c) != -1)
-                            System.out.print("F  ");
-                        else
-                            System.out.print("1  ");
-                    }
-                    else
-                        System.out.print("X  ");
-                }
-                //for rank 2
-                else if(r >= 2 && r <= 12 && c >= 2 && c <= 12){
-                    if(currentRank >= 2){
-                        if(houseAt(r,c) != -1)
-                            System.out.print("H  ");
-                        else if(factoryAt(r,c) != -1)
-                            System.out.print("F  ");
-                        else
-                            System.out.print("2  ");
-                    }
-                    else
-                        System.out.print("X  ");
-                }
-                //for rank 3
-                else if(r >= 1 && r <= 13 && c >= 1 && c <= 13){
-                    if(currentRank >= 3){
-                        if(houseAt(r,c) != -1)
-                            System.out.print("H  ");
-                        else if(factoryAt(r,c) != -1)
-                            System.out.print("F  ");
-                        else
-                            System.out.print("3  ");
-                    }
-                    else
-                        System.out.print("X  ");
-                }
-                //for rank 4
-                else if(r >= 0 && r <= 14 && c >= 0 && c <= 14){
-                    if(currentRank >= 4){
-                        if(houseAt(r,c) != -1)
-                            System.out.print("H  ");
-                        else if(factoryAt(r,c) != -1)
-                            System.out.print("F  ");
-                        else
-                            System.out.print("4  ");
-                    }
-                    else
-                        System.out.print("X  ");
-                }
+   public void drawGrid(int var1) {
+      for(int var2 = 0; var2 < 15; ++var2) {
+         for(int var3 = 0; var3 < 15; ++var3) {
+            if (var2 >= 4 && var2 <= 10 && var3 >= 4 && var3 <= 10) {
+               if (this.houseAt(var2, var3) != -1) {
+                  System.out.print("H  ");
+               } else if (this.factoryAt(var2, var3) != -1) {
+                  System.out.print("F  ");
+               } else if (var2 == 7 && var3 == 7) {
+                  System.out.print("@  ");
+               } else {
+                  System.out.print("0  ");
+               }
+            } else if (var2 >= 3 && var2 <= 11 && var3 >= 3 && var3 <= 11) {
+               if (var1 >= 1) {
+                  if (this.houseAt(var2, var3) != -1) {
+                     System.out.print("H  ");
+                  } else if (this.factoryAt(var2, var3) != -1) {
+                     System.out.print("F  ");
+                  } else {
+                     System.out.print("1  ");
+                  }
+               } else {
+                  System.out.print("X  ");
+               }
+            } else if (var2 >= 2 && var2 <= 12 && var3 >= 2 && var3 <= 12) {
+               if (var1 >= 2) {
+                  if (this.houseAt(var2, var3) != -1) {
+                     System.out.print("H  ");
+                  } else if (this.factoryAt(var2, var3) != -1) {
+                     System.out.print("F  ");
+                  } else {
+                     System.out.print("2  ");
+                  }
+               } else {
+                  System.out.print("X  ");
+               }
+            } else if (var2 >= 1 && var2 <= 13 && var3 >= 1 && var3 <= 13) {
+               if (var1 >= 3) {
+                  if (this.houseAt(var2, var3) != -1) {
+                     System.out.print("H  ");
+                  } else if (this.factoryAt(var2, var3) != -1) {
+                     System.out.print("F  ");
+                  } else {
+                     System.out.print("3  ");
+                  }
+               } else {
+                  System.out.print("X  ");
+               }
+            } else if (var2 >= 0 && var2 <= 14 && var3 >= 0 && var3 <= 14) {
+               if (var1 >= 4) {
+                  if (this.houseAt(var2, var3) != -1) {
+                     System.out.print("H  ");
+                  } else if (this.factoryAt(var2, var3) != -1) {
+                     System.out.print("F  ");
+                  } else {
+                     System.out.print("4  ");
+                  }
+               } else {
+                  System.out.print("X  ");
+               }
             }
-            System.out.println();
-            System.out.println();
-        }
-    }
+         }
 
-    //check if there is a house in a single tile
-    public int houseAt(int row, int col){
-        int found = -1;
-        int[] houseCoords;
+         System.out.println();
+         System.out.println();
+      }
 
-        for(int i = 0; i < houses.length; i++){
-            houseCoords = houses[i].getCoordinates();   //get the coordinate of house[i]
+   }
 
-            //check if the row & col match the house coor
-            if(houseCoords[0] == row && houseCoords[1] == col){
-                found = i;
-            }
-        }
-        return found;
-    }
+   public int houseAt(int var1, int var2) {
+      int var3 = -1;
 
-    //check if there is a factory in a single tile
-    public int factoryAt(int row, int col){
-        int found = -1;
-        int[] factoryCoords;
+      for(int var5 = 0; var5 < this.houses.length; ++var5) {
+         int[] var4 = this.houses[var5].getCoordinates();
+         if (var4[0] == var1 && var4[1] == var2) {
+            var3 = var5;
+         }
+      }
 
-        for(int i = 0; i < factories.length; i++){
-            factoryCoords = factories[i].getCoordinates();
+      return var3;
+   }
 
-            //check if the row & col match the factory coor
-            if(factoryCoords[0] == row && factoryCoords[1] == col){
-                found = i;
-            }
-        }
-        return found;
-    }
+   public int factoryAt(int var1, int var2) {
+      int var3 = -1;
+
+      for(int var5 = 0; var5 < this.factories.length; ++var5) {
+         int[] var4 = this.factories[var5].getCoordinates();
+         if (var4[0] == var1 && var4[1] == var2) {
+            var3 = var5;
+         }
+      }
+
+      return var3;
+   }
 }
