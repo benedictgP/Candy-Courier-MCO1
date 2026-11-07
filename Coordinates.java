@@ -42,11 +42,12 @@ public class Coordinates{
     }
     //handles and updates the coordinates of the player
     //checks as well the rank/border
-    public void playerMove(char key, int[] position, 
+    public boolean playerMove(char key, int[] position, 
             int currentRank, int requiredRank){
         //create temporary positions before adding it directly
         int tempRow = position[0];
         int tempCol = position[1];
+        boolean isMoved = false;    //for checking later in adding steps
 
         switch(key){
             case 'W':
@@ -101,14 +102,20 @@ public class Coordinates{
                 System.out.println("Invalid move.");
         }
 
+        //to check that player's coordinates changed
+        boolean isChanged = tempRow != position[0] || tempCol != position[1];
+
         //check if its out of bounds
-        if(isValidMove(tempRow, tempCol, currentRank)){
+        if(isChanged && isValidMove(tempRow, tempCol, currentRank)){
             position[0] = tempRow;
             position[1] = tempCol;
+            isMoved = true;
             System.out.println("Moved successfully to: [" + position[0] + ", " + position[1] + "]");
         }else{
             System.out.println("Already hit the rank/grid border.");
         }
+
+        return isMoved;
     }
     
     public void checkIfHouse(Grid grid, House[] houses, Inventory inventory, Player player, int currentRank, int currentDay){
