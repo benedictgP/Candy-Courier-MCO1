@@ -110,4 +110,12 @@ public class Coordinates{
             System.out.println("Already hit the rank/grid border.");
         }
     }
+    
+    public int checkIfHouse(Grid grid){
+        return grid.houseAt(position[0], position[1]);
+    }
+
+    public int checkIfFactory(Grid grid){
+        return grid.factoryAt(position[0], position[1]);
+    }
 }
