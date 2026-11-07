@@ -7,10 +7,6 @@ public class XP{
 		this.neededXP = neededXP;
 	}
 
-	public XP getXp(){
-		return xp;
-	}
-
 	public int getTotalXP(){
 		return totalXP;
 	}
