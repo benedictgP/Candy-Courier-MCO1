@@ -111,11 +111,25 @@ public class Coordinates{
         }
     }
     
-    public int checkIfHouse(Grid grid){
-        return grid.houseAt(position[0], position[1]);
+    public void checkIfHouse(Grid grid, House[] houses, Inventory inventory, Player player, int currentRank, int currentDay){
+        int houseIndex = grid.houseAt(position[0], position[1]);
+
+        if(houseIndex != -1){
+            House matchHouse = houses[houseIndex];
+            boolean isFulfilled = matchHouse.fulfillOrders(inventory);
+
+            if(isFulfilled){
+                player.getXp().updTotalXP(matchHouse.getToBeCollectedXP());
+            }
+        }
     }
 
-    public int checkIfFactory(Grid grid){
-        return grid.factoryAt(position[0], position[1]);
+    public void checkIfFactory(Grid grid, Factory[] factories, int currentRank, int currentDay){
+        int factoryIndex = grid.factoryAt(position[0], position[1]);
+
+        if(factoryIndex != -1){
+            Factory matchFactory = factories[factoryIndex];
+            matchFactory.pickingUpCandies(currentRank, currentDay);
+        }
     }
 }
