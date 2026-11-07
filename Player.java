@@ -29,4 +29,8 @@ public class Player{
 	public int getDayNumb(){
 		return dayNumb;
 	}
+
+	public void addStep(){
+		this.totalSteps++;
+	}
 }
