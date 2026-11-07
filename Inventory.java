@@ -11,6 +11,10 @@ public class Inventory{
 		inventory.ensureCapacity(capacity);
 	}
 
+	public ArrayList<Candy> getInventoryList(){
+		return this.inventory;
+	}
+
 	//check if the candy will fit in the inventory
 	public boolean canFitInInventory(Candy candy){
 		int candyCount = 0;
