@@ -162,9 +162,20 @@ public class Main{
 		Grid grid = new Grid(houses, factories);
 		ViewOrders viewOrders = new ViewOrders(houses);
 
-		Candy[] allCandies = {candyCorn, gummyF2, lollipopF1, marshmallowF2, 
-								pastillasF3, yemaF3, polvoronF3, candyCane};
+		Candy[] allCandies = {
+    		f1.getAvailableCandies().get(0),   // CandyCorn
+    		f2.getAvailableCandies().get(0),   // Gummy
+    		f1.getAvailableCandies().get(1),   // Lollipop
+    		f2.getAvailableCandies().get(1),   // Marshmallow
+    		f3.getAvailableCandies().get(0),   // Pastillas
+    		f3.getAvailableCandies().get(1),   // Yema
+    		f3.getAvailableCandies().get(2),   // Polvoron
+    		f9.getAvailableCandies().get(1)    // CandyCane
+		};
 		SearchCandies search = new SearchCandies(factories, allCandies);
+
+		//create object for playerHome
+		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
 
 		//RUN THE GAME
 		boolean running = true;
@@ -223,6 +234,19 @@ public class Main{
 					}else{
 						System.out.println("Invalid move.");
 					}
+
+					//check if player is at their home
+					if(playerHome.isPlayerHome(playerPos)){
+						System.out.print("You are home. Call it a day? [Y/N]: ");
+						String answer = sc.nextLine().trim();
+
+						if(answer.equalsIgnoreCase("Y")){
+							rank.updRank(player.getXp());
+							player.getXp().updNeededXP(rank);
+							player.nextDay();
+							System.out.println("Day " + player.getDayNumb() + " begins!");
+						}
+					}
 				}
 				break;
 			case "2":
@@ -245,6 +269,12 @@ public class Main{
 			case "6":
 				running = false;
 				System.out.println("Game Over! Showing stats....");
+				System.out.println("===== STATISTICS =====");
+				System.out.println("Name: " + player.getName());
+				System.out.println("Star rank: " + rank.getRank());
+				System.out.println("Day: " + player.getDayNumb());
+				System.out.println("Total steps: " + player.getTotalSteps());
+				System.out.println("Total XP: " + player.getXp().getTotalXP());
 				break;
 			default:
 				System.out.println("Invalid choice. :<");
