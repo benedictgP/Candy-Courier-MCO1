@@ -37,4 +37,8 @@ public class Player{
 	public void addStep(){
 		this.totalSteps++;
 	}
+
+	public void nextDay(){
+		this.dayNumb++;
+	}
 }
