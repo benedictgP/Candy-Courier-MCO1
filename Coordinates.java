@@ -112,7 +112,7 @@ public class Coordinates{
             isMoved = true;
             System.out.println("Moved successfully to: [" + position[0] + ", " + position[1] + "]");
         }else{
-            System.out.println("Already hit the rank/grid border.");
+            System.out.println("Already hit the rank limitations/grid border.");
         }
 
         return isMoved;
@@ -140,4 +140,3 @@ public class Coordinates{
         }
     }
 }
-
