@@ -257,6 +257,18 @@ public class Main{
 				break;
 			case "4":
 				p1_inventory.displayInventory();
+				boolean accessInv = true;
+
+				while(accessInv){
+					System.out.print("Drop candies ? [Y/N]: ");
+					String answer = sc.nextLine().trim();
+
+					if(answer.equalsIgnoreCase("Y")){
+						System.out.println("Enter the number of candies to be dropped:");
+						System.out.println("Enter 'X' if you wish to stop dropping.");
+						(while )
+					}
+				}
 				break;
 			case "5":
 				System.out.println("===== PLAYER INFO =====");
