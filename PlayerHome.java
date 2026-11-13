@@ -13,17 +13,13 @@ public class PlayerHome{
         return coordinates.getPosition();
     }
 
-    public boolean checkifPlayerIsHome(Coordinates P){
-        if(this.coordinates.getPosition() != P.getPosition()){
-            isPlayerMoved = true;
-        }
-        return isPlayerMoved;
-    }
+    public boolean isPlayerHome(Coordinates p){
+        //get coordinates of player home
+        int[] home = coordinates.getPosition();
+        //get position of player
+        int[] position = p.getPosition();
 
-    public boolean isCallItADay(Coordinates P){
-        if(this.coordinates.getPosition() == P.getPosition()){
-            isEndOfDay = true;
-        }
-        return isEndOfDay;
+        //return if home == player position
+        return home[0] == position[0] && home[1] == position[1];
     }
 }
