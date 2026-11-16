@@ -13,7 +13,7 @@ public class NameBootUpWindow extends JFrame implements ActionListener{
     private JButton button;
     private JTextField inputField;
 	
-    nameBootUpWindow(){
+    NameBootUpWindow(){
     	
     	this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     	this.setLayout(new FlowLayout());
