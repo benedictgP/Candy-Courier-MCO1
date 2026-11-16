@@ -6,7 +6,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
 
-public class nameBootUpWindow extends JFrame implements ActionListener{
+public class NameBootUpWindow extends JFrame implements ActionListener{
     
 	//use JDialog instead of JFrame to pass the name to main
 	
