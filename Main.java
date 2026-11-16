@@ -3,6 +3,10 @@ import java.util.Arrays;
 
 public class Main{
 	public static void main(String[] args){
+		new nameBootUpWindow();	//show the window first and get the name
+	}
+	
+	public static void startTheGame(String name) {
 		Scanner sc = new Scanner(System.in);
 		Inventory p1_inventory = new Inventory();
 	
