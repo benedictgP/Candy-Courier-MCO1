@@ -1,9 +1,14 @@
+import java.awt.datatransfer.SystemFlavorMap;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+
 public class Coordinates{
     //store the coordinates in 2d arrays
     private int[] position;
     private static final int MIN_COORD = 0;
     private static final int MAX_COORD = 14;
-
+    
+    
     public Coordinates(int... position){
         this.position = position;
     }
@@ -42,13 +47,14 @@ public class Coordinates{
     }
     //handles and updates the coordinates of the player
     //checks as well the rank/border
-    public boolean playerMove(char key, int[] position, 
+    public boolean playerMove(char key, 
             int currentRank, int requiredRank){
         //create temporary positions before adding it directly
         int tempRow = position[0];
         int tempCol = position[1];
         boolean isMoved = false;    //for checking later in adding steps
-
+        boolean isDiagonal = false;
+        
         switch(key){
             case 'W':
                 tempRow--;
@@ -63,49 +69,41 @@ public class Coordinates{
                 tempCol++;
                 break;
             case 'I':   //northwest
-                if(currentRank >= requiredRank){    //check first the rank
-                    tempRow--;
-                    tempCol--;
-                }
-                else{
-                    System.out.println("Not yet rank 3.");
-                }
+                tempRow--;
+                tempCol--;
+                isDiagonal = true;
                 break;
             case 'K':   //southwest
-                if(currentRank >= requiredRank){
-                    tempRow++;
-                    tempCol--;
-                }
-                else{
-                    System.out.println("Not yet rank 3.");
-                }
+                tempRow++;
+                tempCol--;
+                isDiagonal = true;
                 break;
             case 'O':   //northeast
-                if(currentRank >= requiredRank){
-                    tempRow--;
-                    tempCol++;
-                }
-                else{
-                    System.out.println("Not yet rank 3.");
-                }
+                tempRow--;
+                tempCol++;
+                isDiagonal = true;
                 break;
             case 'L':   //southwest
-                if(currentRank >= requiredRank){
-                    tempRow++;
-                    tempCol++;
-                }
-                else{
-                    System.out.println("Not yet rank 3.");
-                }
+                tempRow++;
+                tempCol++;
+                isDiagonal = true;
                 break;
             default:
                 System.out.println("Invalid move.");
         }
-
+        
+        if(isDiagonal && (currentRank < requiredRank)) {
+        	System.out.print("Not yet rank 3 above");
+        	//revert back to the last position
+        	tempRow = position[0];
+        	tempCol = position[1];
+        }
+        
         //to check that player's coordinates changed
         boolean isChanged = tempRow != position[0] || tempCol != position[1];
 
-        //check if its out of bounds
+        //updates coordinates if valid
+        //checks if player hit bounds
         if(isChanged && isValidMove(tempRow, tempCol, currentRank)){
             position[0] = tempRow;
             position[1] = tempCol;
