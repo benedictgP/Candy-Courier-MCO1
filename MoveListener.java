@@ -13,9 +13,18 @@ public class MoveListener implements KeyListener{
 		this.player = player;
 		this.panel = panel;
 	}
+	
+	//this is the only method of KeyListener used
+	//for letter keys
 	@Override
 	public void keyTyped(KeyEvent e) {
-		if(playerPos.playerMove(e.getKeyChar(), rank.getRank(), 3)) {
+		//convert the given key to uppercase
+		char key = Character.toUpperCase(e.getKeyChar());
+		
+		//check if the player moved or not
+		//also checks if player's move is valid
+		//done before updating the playerLabel
+		if(playerPos.playerMove(key, rank.getRank(), 3)) {
 			int[] position = playerPos.getPosition();
 			panel.setPlayerAt(position[0], position[1]);
 			player.addStep();
@@ -23,6 +32,7 @@ public class MoveListener implements KeyListener{
 		
 	}
 
+	//other methods are ignored since we are only using letter keys
 	@Override
 	public void keyPressed(KeyEvent e) {
 		// TODO Auto-generated method stub
