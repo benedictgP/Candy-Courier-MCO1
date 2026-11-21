@@ -109,6 +109,11 @@ public class Inventory{
 		int i = 1;
 		for (Candy acquiredCandy : inventory){
 			System.out.println(i + ". " + acquiredCandy.getName());
+			
+			//checks if the candy has a flavor, and displays if yes
+			if(acquiredCandy.getSelectedFlavor() != null) {
+				System.out.print(" ( " + acquiredCandy.getSelectedFlavor() + ")");
+			}
 			i++;
 		}
 
