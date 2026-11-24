@@ -168,10 +168,10 @@ public class main1{
 		for(int i = 0; i < factories.length; i++) {
 			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
 		}
+		
+		 */
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
 				houses, factories, p1_inventory));
-		 */
-		
 		
 		worldGrid.setTilesAt(0);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
