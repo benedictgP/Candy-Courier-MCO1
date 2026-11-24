@@ -79,12 +79,14 @@ public class DrawWorldGrid extends JPanel{
 	
 	//will be called every brand new day (blocks out the other tiles based on rank needed)
 	public void setTiles(int currentRank) {
+		currentRank = 4;
 		//run through all the tiles
 		for(int r = 0; r < 15; r++) {
 			for(int c = 0; c < 15; c++) {
 				if(tileRankChecker(r, c) > currentRank) {
 					tiles[r][c].setIcon(null);
 					tiles[r][c].setBackground(Color.black);
+					tiles[r][c].setEnabled(false);
 				}else if(r == 7 && c == 7) {
 					tiles[r][c].setIcon(playerHomeTile);
 				}else if(grid.houseAt(r, c) != -1) {
