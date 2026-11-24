@@ -40,6 +40,14 @@ public class Inventory{
 		return inventory.size();
 	}
 
+	/**
+	 * Check if inventory is full
+	 * @return true if inventory is full, false if it still has empty slots
+	 */
+	public boolean isFull(){
+		return getRemainingSlots() <= 0;
+	}
+
 
 	/**
 	 * Returns the number of slots that is free
@@ -95,9 +103,9 @@ public class Inventory{
 	 * 			false if nothing were added
 	 */
 
-	public boolean accessInventory(ArrayList<Candy> Candies){
+	public boolean accessInventory(ArrayList<Candy> candies){
 		
-		if(!canFitInInventory(candy)){
+		if(!canFitInInventory(candies)){
 			System.out.println("Not enough space in the inventory!");
 			return false;
 		}else{
@@ -130,7 +138,7 @@ public class Inventory{
 	 * @param candies the candies to be dropped
 	 * @return true if at least one candy was succesfully removed
 	 */
-	public boolean dropCandies(ArrayList<Candy> Candies){
+	public boolean dropCandies(ArrayList<Candy> candies){
 		
 		if (candies == null || inventory.removeAll(candies)){
 			System.out.println("Selected candies are not in the inventory");
@@ -165,11 +173,14 @@ public class Inventory{
 				System.out.println("Invalid Total Capacity of Inventory");
 		}
 
-		ensureCapacity(this.totalCapacity);
+		inventory.ensureCapacity(this.totalCapacity);
 
 		System.out.println("You can now hold up to" + totalCapacity + "candies");
 	}
 
+	/**
+	 * Displays the inventory information
+	 */
 	public void displayInventory(){
 
 		System.out.println("You picked up the following candies");
