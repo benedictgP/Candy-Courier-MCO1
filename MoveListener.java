@@ -50,10 +50,20 @@ public class MoveListener implements KeyListener{
 				String answer = sc.nextLine().trim();
 				
 				if(answer.equalsIgnoreCase("Y")){
-					rank.updRank(player.getXp());
-					player.getXp().updNeededXP(rank);
+					rank.updRank(player.getXp());       //updates the rank value
+					player.setStarRank(rank.getRank()); //set the star rank of the player 
+					player.getXp().updNeededXP(rank);   //calculates the needed XP in order to level up to the next rank
+					inventory.updCapacity(rank);        //updates the capacity of the inventory
 					player.nextDay();
+					
+					//for debugging purposes
+					System.out.println("Current Rank:" + player.getStarRank());
+					System.out.println("Current XP:" + player.getXp().getTotalXP());
+					System.out.println("Current Inventory capacity: " + inventory.getTotalCapacity());
+					
 					System.out.println("Day " + player.getDayNumb() + " begins!");
+					
+					
 				}
 			}
 			else if(grid.houseAt(position[0], position[1]) != -1) {
