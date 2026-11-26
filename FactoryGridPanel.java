@@ -23,6 +23,13 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 	//constructor
 	//sets a title for the factory grid, and adds the tile in the center
 	//and the buttons at the bottom
+	/**
+	 * FactoryGridPanel 
+	 * @param factoryGrid
+	 * @param inventory
+	 */
+	
+	
 	public FactoryGridPanel(FactoryGrid factoryGrid, Inventory inventory) {
 		this.setTitle("Factory Grid");	//title of the factory grid panel
 		this.factoryGrid = factoryGrid;
@@ -119,6 +126,9 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 				null, //set to null since no icons set for the option pane
 				options, //customized options
 				options[0]);	//initial value of the option
+		
+			//presents the list of candies in the command prompt for debugging purposes
+			inventory.displayInventory();
 		
 		return mode;
 	}
@@ -225,8 +235,7 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		//if the candy can still fit in the player's inventory
 		if(inventory.canFitInInventory(candy)) {
 			factoryGrid.pickupAt(row + "," + col);
-			inventory.accessInventory(candy);
-			pickedUp = true;
+			pickedUp = inventory.accessInventory(candy);
 		}
 		else {
 			JOptionPane.showMessageDialog(this, "Inventory is full.");
@@ -244,8 +253,7 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 			
 		}else if(inventory.canFitInInventory(chosen)) {
 			removeSelectedFromGrid();
-			inventory.accessInventory(chosen);
-			pickedUp = true;
+			pickedUp = inventory.accessInventory(chosen);
 		}
 		else {
 			JOptionPane.showMessageDialog(this, "Not enough space for all slected candies");
