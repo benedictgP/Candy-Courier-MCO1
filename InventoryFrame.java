@@ -103,10 +103,10 @@ public class InventoryFrame extends JFrame implements ActionListener{
 			inventoryList.clearSelection();
 		
 			if(choice == 1) {
-				inventoryList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
+				inventoryList.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION); //player inventory can pickup multiple candies
 				this.setTitle("Player's Inventory = MULTIPLE");
 			}else {
-				inventoryList.setSelectionMode(ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+				inventoryList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION); //player inventory can pickup one candy at a time
 				this.setTitle("Player's Inventory = SINGLE");
 			}
 		}
