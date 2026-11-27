@@ -155,6 +155,9 @@ public class main1{
 		House[] houses = {hA, hB, hC, hD, hE, hF, hG, hH, hI, hJ, hK, hL, hM, hN, hO, hP};
 		Grid grid = new Grid(houses, factories);
 
+		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
+		
+		
 		//create object for playerHome
 		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
 		
@@ -166,10 +169,12 @@ public class main1{
 		FactoryGridPanel[] factoryPanels = new FactoryGridPanel[factories.length];
 		
 		for(int i = 0; i < factories.length; i++) {
-			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
+			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory, p1_inventoryWindow);
 		}
 		
 		
+		
+	
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
 				houses, factories, factoryPanels, p1_inventory));
 		

@@ -18,22 +18,22 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 	private JButton exitButton;			//button for exiting the factory
 	private FactoryGrid factoryGrid;
 	private Inventory inventory;
+	private InventoryFrame inventoryFrame; //for debugging
 	private int currentRank;
 	
-	//constructor
-	//sets a title for the factory grid, and adds the tile in the center
-	//and the buttons at the bottom
-	/**
-	 * FactoryGridPanel 
-	 * @param factoryGrid
-	 * @param inventory
-	 */
-	
-	
-	public FactoryGridPanel(FactoryGrid factoryGrid, Inventory inventory) {
+//constructor
+//sets a title for the factory grid, and adds the tile in the center
+//and the buttons at the bottom
+/**
+* FactoryGridPanel 
+* @param factoryGrid
+* @param inventory
+*/
+	public FactoryGridPanel(FactoryGrid factoryGrid, Inventory inventory, InventoryFrame inventoryFrame) {
 		this.setTitle("Factory Grid");	//title of the factory grid panel
 		this.factoryGrid = factoryGrid;
 		this.inventory = inventory;
+		this.inventoryFrame = inventoryFrame;
 		
 		this.setLayout(new BorderLayout());
 		this.add(buildTileGrid(), BorderLayout.CENTER);
@@ -127,8 +127,7 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 				options, //customized options
 				options[0]);	//initial value of the option
 		
-			//presents the list of candies in the command prompt for debugging purposes
-			inventory.displayInventory();
+			
 		
 		return mode;
 	}
@@ -219,7 +218,6 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 			else {
 				pickedUp = pickSingle(row, col, candy);
 			}
-			
 			refreshTiles();
 			
 			if(pickedUp) {
@@ -240,6 +238,8 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		else {
 			JOptionPane.showMessageDialog(this, "Inventory is full.");
 		}
+		
+		inventoryFrame.openInventory();
 		return pickedUp;
 	}
 	
@@ -260,6 +260,7 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		}
 		
 		refreshTiles();
+		inventoryFrame.openInventory();
 		
 		if(pickedUp) {
 			askToContinue();
@@ -309,5 +310,8 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		else{
 			this.setVisible(false);
 		}
+		
+		//presents the list of candies in the command prompt for debugging purposes
+		inventory.displayInventory();
 	}
 }
