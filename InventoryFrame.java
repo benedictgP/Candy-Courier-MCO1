@@ -14,30 +14,36 @@ public class InventoryFrame extends JFrame implements ActionListener{
 	private JButton confirmButton;
 	private JButton exitButton;
 	private JLabel inventoryLabel;
-	
+
+/**
+ * Constructs the inventory frame with the inventory 
+ * @param inventory collects the candies and store in an ArrayList
+ */
 	public InventoryFrame(Inventory inventory) {
 		this.inventory = inventory;
 		
 		this.setTitle("Player's Inventory");	//title of the player's inventory
 		this.setLayout(new BorderLayout());
 		
-		inventoryModel = new DefaultListModel<String>();  //stores the candy list in a default list model
+		inventoryModel = new DefaultListModel<String>();  //manages the candy list 
 		inventoryList = new JList<>(inventoryModel);     // creates the interface of the candy list/inventory
 		
-		inventoryLabel = new JLabel("", SwingConstants.CENTER);
-		
+		inventoryLabel = new JLabel("", SwingConstants.CENTER); 
 		
 		this.add(inventoryLabel, BorderLayout.NORTH);
 		this.add(new JScrollPane(inventoryList), BorderLayout.CENTER);
 		this.add(buildButtonRow(), BorderLayout.SOUTH);
 		
 
-		
 		this.pack();
 		this.setLocationRelativeTo(null); //makes the window center of the screen
 		this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//doesn't permanently close the inventory			
 	}
-	
+
+/**
+ * Builds the panel containing the inventory's action buttons
+ * @return row the created JPanel that contains the confirm and exit buttons
+ */
 	private JPanel buildButtonRow(){
 		JPanel row = new JPanel();
 		
@@ -54,15 +60,22 @@ public class InventoryFrame extends JFrame implements ActionListener{
 		
 		return row;	
 	}
-	
+
+/**
+ * Opens the inventory 
+ */
 	public void openInventory() {
 		refreshList();
 		this.setVisible(true);
 		chooseDroppingOption();
 	}
 	
+/**
+ * Refresh the inventoryListModel by adding the candy entries from the inventory
+ */
 	public void refreshList() {
-		inventoryModel.clear();
+		inventoryModel.clear(); //clear the stored candy in order to properly present in a numbered list
+							    //based on the availableCandies in the inventory 
 		
 		int i = 1;
 		String candyEntry;
@@ -74,7 +87,7 @@ public class InventoryFrame extends JFrame implements ActionListener{
 				candyEntry += "(" + candy.getSelectedFlavor() + ")";
 			}
 			
-			inventoryModel.addElement(candyEntry);
+			inventoryModel.addElement(candyEntry); //add the candies located in the inventory into the model
 			i++;
 		}
 		
@@ -82,20 +95,24 @@ public class InventoryFrame extends JFrame implements ActionListener{
 	}
 	
 /**
- * 
+ * Handles the inventory buttons based on the event's action command
+ * @param e the event triggered by a button click 
  */
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		String command = e.getActionCommand();
 		
 		if(command.equals("CONFIRM")) {
-			dropSelected();
+			dropSelected(); //confirms the dropping of candies
 		}else if(command.equals("EXIT")) {
-			this.setVisible(false);
+			this.setVisible(false); //closes the inventory frame
 		}
 	}
 
-	
+/**
+ * 	Creates an option pane where player can choose between multiple candy dropping 
+ *  or single candy dropping option
+ */
 	private void chooseDroppingOption() {
 		int choice = askDroppingMode();
 		
@@ -111,7 +128,10 @@ public class InventoryFrame extends JFrame implements ActionListener{
 			}
 		}
 	}
-	
+/**
+ * Returns the integer value of the selected dropping mode between Single and Multiple
+ * @return the dropping mode
+ */
 	private int askDroppingMode(){
 		String[] options = {"Single", "Multiple"};
 		int mode = JOptionPane.showOptionDialog(
@@ -126,25 +146,31 @@ public class InventoryFrame extends JFrame implements ActionListener{
 		
 		return mode;
 	}
-	
+
+/**
+ * Drops the candies by getting the array of all selected candy rows
+ */
 	private void dropSelected() {
 		int[] indices = inventoryList.getSelectedIndices();
 		int answer;
 		
 		if(indices.length == 0) {
-			JOptionPane.showMessageDialog(this, "Select a candy first.");
+			JOptionPane.showMessageDialog(this, "Select a candy first."); //message in case there is no candy selected yet
 			
 		}else {
 			answer = JOptionPane.showConfirmDialog(this, "Drop " + indices.length + " candy(s)?",
-					"Confirm Drop", JOptionPane.YES_NO_OPTION);
+					"Confirm Drop", JOptionPane.YES_NO_OPTION); //confirmation message before dropping
 			
 			if(answer == JOptionPane.YES_OPTION) {
-				inventory.dropCandiesAt(indices);
-				refreshList();
+				inventory.dropCandiesAt(indices); //performs the dropping of candies in the inventory 
+				refreshList(); //refresh the presented inventoryList based on the inventory 
 			}
 		}
 	}
-	
+/**
+ * Updates the inventory label on the current state of the slots, indicates if the inventory is full
+ * or the remaining slots over the total capacity
+ */
 	private void updateSlotLabel(){
 		if(inventory.isFull()) {
 			inventoryLabel.setText("Inventory is full! " + "(" + inventory.getTotalCapacity()+ ")");
