@@ -1,4 +1,5 @@
 import java.awt.BorderLayout;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -27,12 +28,15 @@ public class InventoryFrame extends JFrame implements ActionListener{
 		
 		inventoryModel = new DefaultListModel<String>();  //manages the candy list 
 		inventoryList = new JList<>(inventoryModel);     // creates the interface of the candy list/inventory
-		
+		inventoryList.setFont(new Font("SansSerif", Font.PLAIN, 15));
 		inventoryLabel = new JLabel("", SwingConstants.CENTER); 
 		
 		this.add(inventoryLabel, BorderLayout.NORTH);
+		inventoryLabel.setFont(new Font("SansSerif", Font.BOLD, 15));
+		
 		this.add(new JScrollPane(inventoryList), BorderLayout.CENTER);
 		this.add(buildButtonRow(), BorderLayout.SOUTH);
+		
 		
 
 		this.pack();

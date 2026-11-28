@@ -29,7 +29,7 @@ public class ViewOrders{
             
     }
 
-    private boolean accessibleAtRank(int nIndex, int currentRank){
+    public boolean accessibleAtRank(int nIndex, int currentRank){
         if(houses[nIndex].getRank() <= currentRank){
             return true;
         }
@@ -37,4 +37,9 @@ public class ViewOrders{
             return false;
         }
     }
+
+	public House[] getHouses(){
+		return houses;
+	}
+
 }

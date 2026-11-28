@@ -157,10 +157,10 @@ public class Inventory{
 		
 	}
 
-	/**
-	 * Updates the total capacity based on the player's rank
-	 * @param rank the player's current rank
-	 */
+/**
+* Updates the total capacity based on the player's rank
+* @param rank the player's current rank
+*/
 
 	public void updCapacity(Rank rank){
 		int currentRank = rank.getRank();
@@ -185,9 +185,9 @@ public class Inventory{
 		System.out.println("You can now hold up to " + totalCapacity + " candies");
 	}
 
-	/**
-	 * Displays the inventory information
-	 */
+/**
+* Displays the inventory information
+*/
 	public void displayInventory(){
 
 		System.out.println("You picked up the following candies");

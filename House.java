@@ -22,11 +22,6 @@ public class House{
         this.houseID = houseID;
     }
 
-    public String[] getOrders(){
-        return orders;
-    }
-
-
     public void setListofOrders(String... orders){
         this.orders = orders.clone(); //creates a copy of the array
     }
@@ -103,27 +98,6 @@ public class House{
                 System.out.println("Invalid Candy Order!! ");
                 return null;
             }
-    }
-
-    public boolean isAccomplished(){
-        return isAccomplished;
-    }
-
-    //use int[] instead of Coordinates as data type for storing
-    public int[] getCoordinates(){
-        return coordinates.getPosition();
-    }
-
-    public int getToBeCollectedXP(){
-        return toBeCollectedXP;
-    }
-
-    public char getHouseID(){
-        return houseID;
-    }
-    
-    public int getRank(){
-        return introduced_At_Rank;
     }
 
     //checks if the names and flavors (if there are any) matches
@@ -240,4 +214,34 @@ public class House{
         }
         return isSuccessful;
     }
+    
+    public String[] getOrders(){
+        return orders;
+    }
+   
+    public boolean isAccomplished(){
+        return isAccomplished;
+    }
+    
+    //use int[] instead of Coordinates as data type for storing
+    public int[] getCoordinates(){
+        return coordinates.getPosition();
+    }
+
+    public int getToBeCollectedXP(){
+        return toBeCollectedXP;
+    }
+
+    public char getHouseID(){
+        return houseID;
+    }
+    
+    public int getRank(){
+        return introduced_At_Rank;
+    }
+    
+    
+    
+    
+    
 }

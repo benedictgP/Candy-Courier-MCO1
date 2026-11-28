@@ -4,13 +4,13 @@ import java.awt.event.KeyListener;
 
 public class Coordinates{
     //store the coordinates in 2d arrays
-    private int[] position;
-    private static final int MIN_COORD = 0;
+    private int[] position; 
+    private static final int MIN_COORD = 0; 
     private static final int MAX_COORD = 14;
     
     
     public Coordinates(int... position){
-        this.position = position;
+        this.position = position; 
     }
     
     //will be used for player coordinate, houses coordinates

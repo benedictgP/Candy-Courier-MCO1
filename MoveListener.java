@@ -15,11 +15,12 @@ public class MoveListener implements KeyListener{
 	private Inventory inventory;
 	private FactoryGridPanel[] factoryGridPanel;
 	private PlayerFrame playerInfoFrame;
+	private ViewOrdersFrame viewOrdersFrame;
 	
 	public MoveListener(Coordinates playerPos, Rank rank, Player player, 
 						WorldGridPanel panel, PlayerHome playerHome, Grid grid,
 						House[] houses, Factory[] factories, FactoryGridPanel[] factoryGridPanel, Inventory inventory, 
-						PlayerFrame playerInfoFrame){
+						PlayerFrame playerInfoFrame, ViewOrdersFrame viewOrdersFrame){ //DEBUGGING DELETE UNECCESSARY
 		this.playerPos = playerPos;
 		this.rank = rank;
 		this.player = player;
@@ -31,6 +32,7 @@ public class MoveListener implements KeyListener{
 		this.factoryGridPanel = factoryGridPanel;
 		this.inventory = inventory;
 		this.playerInfoFrame = playerInfoFrame;
+		this.viewOrdersFrame = viewOrdersFrame;
 	}
 	
 	//this is the only method of KeyListener used
@@ -61,12 +63,16 @@ public class MoveListener implements KeyListener{
 					
 					//for debugging purposes
 					
-					playerInfoFrame.viewPlayerInfoFrame();
+				
+					viewOrdersFrame.viewOrdersFrame();
+					
 					System.out.println("Current Rank:" + player.getStarRank());
 					System.out.println("Current XP:" + player.getXp().getTotalXP());
 					System.out.println("Current Inventory capacity: " + inventory.getTotalCapacity());
 					
 					System.out.println("Day " + player.getDayNumb() + " begins!");
+					
+					playerInfoFrame.viewPlayerInfoFrame();
 					
 					
 				}

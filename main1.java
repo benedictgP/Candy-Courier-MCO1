@@ -12,6 +12,8 @@ public class main1{
 		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
 		
 		PlayerFrame p1_playerInfoWindow = new PlayerFrame(player);
+		
+		
 
 		// empty arrays: no houses or factories yet, so every tile is a normal tile
 		Coordinates c_f1 = new Coordinates(4,10);
@@ -19,14 +21,14 @@ public class main1{
 		Candy candyCorn = new Candy("CandyCorn", "Co");
 		Candy lollipopF1 = new Candy("Lollipop", "L", "Ube", "Mango", "Macapuno", "Pandan");
 		f1.setAvailableCandies(candyCorn, lollipopF1);
-		FactoryGrid f1Grid = f1.getFactoryGrid();
+	
 
 		Coordinates c_f2 = new Coordinates(10,4);
 		Factory f2 = new Factory("Factory2", 0, c_f2, p1_inventory);
 		Candy gummyF2 = new Candy("Gummy", "G", "Ube", "Mango", "Macapuno", "Pandan");
 		Candy marshmallowF2 = new Candy("Marshmallow", "M", "Ube", "Mango", "Macapuno", "Pandan");
 		f2.setAvailableCandies(gummyF2,marshmallowF2);
-		FactoryGrid f2Grid = f1.getFactoryGrid();
+	
 
 		Coordinates c_f3 = new Coordinates(3,3);
 		Factory f3 = new Factory("Factory3", 1, c_f3, p1_inventory);
@@ -34,7 +36,7 @@ public class main1{
 		Candy yemaF3 = new Candy("Yema", "Y","Ube", "Mango", "Macapuno", "Pandan");
 		Candy polvoronF3 = new Candy("Polvoron", "Po", "Ube", "Mango", "Macapuno", "Pandan");
 		f3.setAvailableCandies(pastillasF3, yemaF3, polvoronF3);
-		FactoryGrid f3Grid = f3.getFactoryGrid();
+	
 
 		Coordinates c_f4 = new Coordinates(12,12);
 		Factory f4 = new Factory("Factory4", 2, c_f4, p1_inventory);
@@ -45,7 +47,7 @@ public class main1{
 		Candy yemaF4 = new Candy("Yema", "Y", "Tablea");
 		Candy polvoronF4 = new Candy("Polvoron", "Po", "Tablea");
 		f4.setAvailableCandies(gummyF4, lollipopF4, marshmallowF4, pastillasF4, yemaF4, polvoronF4);
-		FactoryGrid f4Grid = f4.getFactoryGrid();
+		
 
 		Coordinates c_f5 = new Coordinates(1,11);
 		Factory f5 = new Factory("Factory5", 3, c_f5, p1_inventory);
@@ -53,25 +55,25 @@ public class main1{
 		Candy lollipopF5 = new Candy("Lollipop", "L", "Jackfruit", "Durian");
 		Candy marshmallowF5 = new Candy ("Marshmallow", "M", "Jackfruit", "Durian");
 		f5.setAvailableCandies(gummyF5, lollipopF5, marshmallowF5);
-		FactoryGrid f5Grid = f5.getFactoryGrid();
+		
 
 		Coordinates c_f6 = new Coordinates(13,7);
 		Factory f6 = new Factory("Factory6", 3, c_f6, p1_inventory);
 		Candy lollipopF6 = new Candy("Lollipop", "L", "Ube", "Mango", "Macapuno", "Pandan", "Tablea", "Jackfruit", "Durian");
 		f6.setAvailableCandies(lollipopF6);
-		FactoryGrid f6Grid = f6.getFactoryGrid();
+	
 
 		Coordinates c_f7 = new Coordinates(6,13);
 		Factory f7 = new Factory("Factory7", 3, c_f7, p1_inventory);
 		Candy gummyF7 = new Candy("Gummy", "G", "Ube", "Mango", "Macapuno", "Pandan", "Tablea", "Jackfruit", "Durian");
 		f7.setAvailableCandies(gummyF7);
-		FactoryGrid f7Grid = f7.getFactoryGrid();
+		
 
 		Coordinates c_f8 = new Coordinates(7,1);
 		Factory f8 = new Factory("Factory8", 3, c_f8, p1_inventory);
 		Candy marshmallowF8 = new Candy("Marshmallow", "M", "Ube", "Mango", "Macapuno", "Pandan", "Tablea", "Jackfruit", "Durian");
 		f8.setAvailableCandies(marshmallowF8);
-		FactoryGrid f8Grid = f8.getFactoryGrid();
+		
 
 		Coordinates c_f9 = new Coordinates(0,0);
 		Factory f9 = new Factory("Factory9", 4, c_f9, p1_inventory);
@@ -79,8 +81,7 @@ public class main1{
 		Candy pastillasF9 = new Candy("Pastillas", "Pa", "Ube", "Mango");
 		Candy yemaF9 = new Candy("Yema", "Y", "Ube", "Mango");
 		Candy polvoronF9 = new Candy("Polvoron", "Po", "Ube", "Mango");
-		f9.setAvailableCandies(candyCorn, candyCane, pastillasF9, polvoronF9);
-		FactoryGrid f9Grid = f9.getFactoryGrid();
+		f9.setAvailableCandies(candyCorn, candyCane, yemaF9, pastillasF9, polvoronF9);
 
 		Coordinates c_f10 = new Coordinates(14,2);
 		Factory f10 = new Factory("Factory10", 4, c_f10, p1_inventory);
@@ -88,7 +89,6 @@ public class main1{
 		Candy yemaF10 = new Candy("Yema", "Y", "Macapuno", "Pandan", "Jackfruit", "Durian");
 		Candy polvoronF10 = new Candy("Polvoron","Macapuno", "Pandan", "Jackfruit", "Durian");
 		f10.setAvailableCandies(pastillasF10, yemaF10, polvoronF10);
-		FactoryGrid f10Grid = f10.getFactoryGrid();
 
 		Factory[] factories = {f1, f2, f3, f4, f5, f6, f7, f8, f9, f10};
 
@@ -160,7 +160,9 @@ public class main1{
 		Grid grid = new Grid(houses, factories);
 
 		
+		ViewOrders p1_viewOrders = new ViewOrders(houses);
 		
+		ViewOrdersFrame p1_viewOrdersFrame = new ViewOrdersFrame(p1_viewOrders, player);
 		
 		//create object for playerHome
 		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
@@ -180,7 +182,7 @@ public class main1{
 		
 	
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
-				houses, factories, factoryPanels, p1_inventory, p1_playerInfoWindow)); //added player window DEBUGGING PURPOSES
+				houses, factories, factoryPanels, p1_inventory, p1_playerInfoWindow, p1_viewOrdersFrame)); //added player window + VIEW ORDERS DEBUGGING PURPOSES
 		
 		worldGrid.setTilesAt(0);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
