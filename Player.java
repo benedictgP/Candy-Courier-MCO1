@@ -22,36 +22,62 @@ public class Player{
 
 /**
  * Returns the name of the player
- * @return name 
+ * @return name of the player
  */
 	public String getName(){
 		return name;
 	}
-
+	
+/**
+ * Returns the XP object of the player
+ * @return xp the XP object
+ */
 	public XP getXp(){
 		return xp;
 	}
 
+/**
+ * Returns the star rank of the player
+ * @return starRank the current rank of the player
+ */
 	public int getStarRank(){
 		return starRank;
 	}
-
+/**
+ * Returns the total steps traveled by the player
+ * @return totalSteps the total steps traveled by the player;
+ */
 	public int getTotalSteps(){
 		return totalSteps;
 	}
 
+/**
+ * Return the day number 
+ * @return dayNumb the integer that stores the day number
+ * 
+ */
 	public int getDayNumb(){
 		return dayNumb;
 	}
-	
+
+/**
+ * Set the starRank of the player
+ * @param starRank is the rank of the player
+ */
 	public void setStarRank(int starRank) {
 		this.starRank = starRank;
 	}
 
+/**
+ * Add step count in the total number of steps
+ */
 	public void addStep(){
 		this.totalSteps++;
 	}
 
+/**
+ * Add day number count in the total number of days
+ */
 	public void nextDay(){
 		this.dayNumb++;
 	}
