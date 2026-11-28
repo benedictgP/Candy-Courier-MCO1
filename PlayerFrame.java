@@ -32,9 +32,6 @@ public class PlayerFrame extends JFrame implements ActionListener{
 		this.add(playerInfoLabel, BorderLayout.NORTH);
 		this.add(playerInfoList, BorderLayout.CENTER);
 		this.add(buildButtonRow(), BorderLayout.SOUTH);
-		
-		
-		
 
 		this.pack();
 		this.setLocationRelativeTo(null); //makes the window center of the screen
@@ -67,8 +64,8 @@ public class PlayerFrame extends JFrame implements ActionListener{
 		playerInfoEntries.add(" i. Player Name: " + player.getName());
 		playerInfoEntries.add(" ii. Total XP: " + player.getXp().getTotalXP() + "XP");
 		playerInfoEntries.add(" iii. XP Needed to Reach Next Rank: " + player.getXp().getNeededXP() + "XP" );
-		playerInfoEntries.add(" iv. Star Rank: " + player.getStarRank());
-		playerInfoEntries.add(" v. Total Steps Traveled: " + player.getTotalSteps() + "steps" );
+		playerInfoEntries.add(" iv. Star Rank: " + player.getStarRank() + "-star");
+		playerInfoEntries.add(" v. Total Steps Traveled: " + player.getTotalSteps() + " steps" );
 		playerInfoEntries.add(" vi. Day Number: " + player.getDayNumb());
 		
 		playerInfoList.setListData(playerInfoEntries.toArray(new String[0])); 
