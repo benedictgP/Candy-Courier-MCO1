@@ -21,5 +21,7 @@ public class PlayerHome{
 
         //return if home == player position
         return home[0] == position[0] && home[1] == position[1];
+        
+       
     }
 }

@@ -8,6 +8,10 @@ public class main1{
 		Rank rank = new Rank();
 		Coordinates playerPos = new Coordinates(7,7);
 		Inventory p1_inventory = new Inventory();
+		
+		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
+		
+		PlayerFrame p1_playerInfoWindow = new PlayerFrame(player);
 
 		// empty arrays: no houses or factories yet, so every tile is a normal tile
 		Coordinates c_f1 = new Coordinates(4,10);
@@ -155,7 +159,7 @@ public class main1{
 		House[] houses = {hA, hB, hC, hD, hE, hF, hG, hH, hI, hJ, hK, hL, hM, hN, hO, hP};
 		Grid grid = new Grid(houses, factories);
 
-		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
+		
 		
 		
 		//create object for playerHome
@@ -176,7 +180,7 @@ public class main1{
 		
 	
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
-				houses, factories, factoryPanels, p1_inventory));
+				houses, factories, factoryPanels, p1_inventory, p1_playerInfoWindow)); //added player window DEBUGGING PURPOSES
 		
 		worldGrid.setTilesAt(0);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
