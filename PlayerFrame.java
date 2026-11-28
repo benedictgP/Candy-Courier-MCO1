@@ -35,7 +35,7 @@ public class PlayerFrame extends JFrame implements ActionListener{
 
 		this.pack();
 		this.setLocationRelativeTo(null); //makes the window center of the screen
-		this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//doesn't permanently close the inventory				
+		this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//doesn't permanently close the player frame				
 	}
 	
 /**
