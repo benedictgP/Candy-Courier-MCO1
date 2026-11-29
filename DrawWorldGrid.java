@@ -46,18 +46,63 @@ public class DrawWorldGrid extends JPanel{
 	//grid is passed, will contain the coordinates
 	public DrawWorldGrid(Grid grid){
 		this.grid = grid;
-		this.setLayout(new GridLayout(SIZE, SIZE, 0, 0));
+		this.setLayout(new BorderLayout());
+		this.add(createWorldGrid(), BorderLayout.CENTER);
+		this.add(createBottomPanel(), BorderLayout.SOUTH);
 		
-		//create the grid here (does once only)
+	}
+	
+	
+	public JPanel createWorldGrid() {
+		JPanel worldGrid = new JPanel(new GridLayout(SIZE, SIZE, 0, 0)); //x,y,spacings
+		
 		for(int r = 0; r < SIZE; r++) {	//rows
 			for(int c = 0; c < SIZE; c++) {	//columns
 				JLabel tile = new JLabel();
 				tile.setOpaque(true);
 				tile.setPreferredSize(new Dimension(50, 50));	//set the size for the tile
 				tiles[r][c] = tile;	//assign the tile to the tiles array
-				this.add(tile);	//add the tile to the panel
+				worldGrid.add(tile);	//add the tile to the panel
 			}
 		}
+		return worldGrid;
+	}
+	
+	public JPanel createBottomPanel() {
+		JPanel bottomPanel = new JPanel(new GridLayout(1,2));
+		
+		bottomPanel.setPreferredSize(new Dimension(750, 30));
+		
+		bottomPanel.add(createGuidePanel());
+		bottomPanel.add(createExitPanel());
+		
+		return bottomPanel;
+	}
+	
+	public JPanel createGuidePanel() {
+		JPanel guideRow = new JPanel(new GridLayout(2,1));
+		guideRow.add(new JLabel("         Controls: Up: W | Left: A | Down: S | Right: D", SwingConstants.LEFT));
+		guideRow.add(new JLabel("         For Rank +3! : NW: I | SW: K   | SE: L   | NE: O", SwingConstants.LEFT));
+		guideRow.setBorder(BorderFactory.createLineBorder(Color.black));
+		
+		return guideRow;
+	}
+	
+	//create the panel for the exit button
+	public JPanel createExitPanel() {
+		JPanel exitPanel = new JPanel(new FlowLayout());
+		
+		JLabel exitMessage = new JLabel("To exit, click Exit button.");
+		JButton exitButton = new JButton("Exit");
+		
+		exitButton.setFocusable(false);
+		exitButton.setPreferredSize(new Dimension(60, 20));
+		exitPanel.add(exitMessage);
+		exitPanel.add(exitButton);
+		
+		exitPanel.setBorder(BorderFactory.createLineBorder(Color.black));
+		
+		return exitPanel;
 	}
 	
 	//checks the rank of the tiles
@@ -79,10 +124,11 @@ public class DrawWorldGrid extends JPanel{
 	
 	//will be called every brand new day (blocks out the other tiles based on rank needed)
 	public void setTiles(int currentRank) {
-		currentRank = 4;
 		//run through all the tiles
 		for(int r = 0; r < 15; r++) {
 			for(int c = 0; c < 15; c++) {
+				tiles[r][c].setEnabled(true);
+				
 				if(tileRankChecker(r, c) > currentRank) {
 					tiles[r][c].setIcon(null);
 					tiles[r][c].setBackground(Color.black);
