@@ -1,15 +1,12 @@
+import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
 
 import javax.swing.*;
 
-public class MainMenu extends JFrame implements ActionListener{
-
-	//use JMenuItem for the options instead of JMenu since they are the 
-	//direct action
-	
+public class MainMenu extends JFrame implements ActionListener{	
 	private JMenuBar mainMenuBar;
 	private JMenuItem travelMenu;
 	private JMenuItem searchCandiesMenu;
@@ -17,11 +14,26 @@ public class MainMenu extends JFrame implements ActionListener{
 	private JMenuItem inventoryMenu;
 	private JMenuItem infoMenu;
 	private JMenuItem quitMenu;
+	private JLabel statement;
 	
-	MainMenu(){
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		this.setExtendedState(JFrame.MAXIMIZED_BOTH);	//make the game full screen despite of any device
+	//ADD NEEDED FRAMES FOR TRAVEL/WORLD GRID
+	private SearchCandiesFrame searchCandiesFrame;
+	private ViewOrdersFrame viewOrdersFrame;
+	private InventoryFrame inventoryFrame;
+	private PlayerFrame playerFrame;
+	//ADD FRAME FOR QUIT GAME
+	
+	public MainMenu(SearchCandiesFrame searchCandiesFrame, ViewOrdersFrame viewOrdersFrame, 
+					InventoryFrame inventoryFrame, PlayerFrame playerFrame){
+		
+		this.searchCandiesFrame = searchCandiesFrame;
+		this.viewOrdersFrame = viewOrdersFrame;
+		this.inventoryFrame = inventoryFrame;
+		this.playerFrame = playerFrame;
+		
+		this.setTitle("Candy Courier Main Menu");	
 		this.setLayout(new FlowLayout());
+		
 		
 		//create the menu bar
 		mainMenuBar = new JMenuBar();
@@ -32,6 +44,19 @@ public class MainMenu extends JFrame implements ActionListener{
 		infoMenu = new JMenuItem("Player Info");
 		quitMenu = new JMenuItem("Quit Game");
 		
+		statement = new JLabel("Click TRAVEL to go back in travel mode!!", SwingConstants.LEFT); 
+		
+		this.add(statement, BorderLayout.WEST);
+		statement.setFont(new Font("SansSerif", Font.BOLD, 15));
+		
+		travelMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		searchCandiesMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		viewOrdersMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		inventoryMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		infoMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		quitMenu.setFont(new Font("SansSerif", Font.BOLD, 20));;
+		
+		
 		//add listeners for each menu options
 		travelMenu.addActionListener(this);
 		searchCandiesMenu.addActionListener(this);
@@ -39,16 +64,6 @@ public class MainMenu extends JFrame implements ActionListener{
 		inventoryMenu.addActionListener(this);
 		infoMenu.addActionListener(this);
 		quitMenu.addActionListener(this);
-		
-		/*
-		//create shortcuts for each menu options
-		travelMenu.setMnemonic(KeyEvent.VK_F); //Alt + f for file
-		searchCandiesMenu.setMnemonic(KeyEvent.VK_E); //Alt + e for edit
-		viewOrdersMenu.setMnemonic(KeyEvent.VK_H); //Alt + h for help
-		inventoryMenu.setMnemonic(KeyEvent.VK_L); //for load (L)
-		infoMenu.setMnemonic(KeyEvent.VK_S); //for load (S)
-		quitMenu.setMnemonic(KeyEvent.VK_E); //for load (E) 
-		 */
 		
 		//add the menu options to the bar and set the bar
 		mainMenuBar.add(travelMenu);
@@ -58,7 +73,10 @@ public class MainMenu extends JFrame implements ActionListener{
 		mainMenuBar.add(infoMenu);
 		mainMenuBar.add(quitMenu);
 		this.setJMenuBar(mainMenuBar);
-		this.setVisible(true);
+		
+		this.pack();
+		this.setLocationRelativeTo(null);
+		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	}
 	
 	@Override
@@ -66,16 +84,37 @@ public class MainMenu extends JFrame implements ActionListener{
 		//create actions for each main menu options
 		if (e.getSource() == travelMenu) {
             System.out.println("Travel clicked!");
+            
+            
         }else if (e.getSource() == searchCandiesMenu) {
-            System.out.println("Search Candies clicked!");
+            System.out.println("Search Candies clicked!");    
+            searchCandiesFrame.viewSearchCandiesFrame();
+            
         }else if (e.getSource() == viewOrdersMenu) {
             System.out.println("View Orders clicked!");
+            viewOrdersFrame.viewOrdersFrame();
+            
         }else if (e.getSource() == inventoryMenu) {
             System.out.println("Show Inventory clicked!");
+            inventoryFrame.openInventory();
+            
+            
         }else if (e.getSource() == infoMenu) {
             System.out.println("Player Info clicked!");
+            playerFrame.viewPlayerInfoFrame();
+            
+            
         }else if (e.getSource() == quitMenu) {
+    
             System.exit(0); // Successfully closes the game window
+            //add txt output files
         }
+	}
+	
+/**
+* Opens the main menu
+*/
+	public void openMenu(){
+		this.setVisible(true);
 	}
 }
