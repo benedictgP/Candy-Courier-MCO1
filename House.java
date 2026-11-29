@@ -1,5 +1,4 @@
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class House{
     private String[] orders;
@@ -14,7 +13,7 @@ public class House{
     public House(Coordinates coordinates, int toBeCollectedXP, char houseID, 
                         int introduced_At_Rank, Inventory inventory){
         this.candyOrders = new ArrayList<Candy>();
-        this.isAccomplished = false;   //once completed, the house will not be accesible
+        this.isAccomplished = false;   //once completed, the house will not be accessible
         this.coordinates = coordinates;
         this.toBeCollectedXP = toBeCollectedXP;
         this.inventory = inventory;
@@ -145,24 +144,23 @@ public class House{
 
     //removes the candies from the inventory (delivers it to the house already)
     public boolean fulfillOrders(Inventory inventory){
+    	HouseMessages houseMessages = new HouseMessages(this);	//create a local variable of the houseMessages class
         boolean isSuccessful = false;   //initialized it as not completed
 
         //check first if this house is already accomplished
         if(this.isAccomplished){
-            System.out.println("You have already delivered candies in this house.");
+        	houseMessages.alreadyAccomplished();
         }else{
             //checks if there is sufficient candy in the inventory
             boolean hasEnough = hasSufficientCandies(inventory);
 
             if(hasEnough){
                 //ask the user if they want to deliver the candies
-                Scanner sc = new Scanner(System.in);
-                System.out.print("Deliver the candies? [Y/N]: ");
-                String choice = sc.nextLine().trim();
+            	boolean choice = houseMessages.confirmDelivery();
 
-                if(choice.equalsIgnoreCase("Y")){
+                if(choice){
 
-                    //create arraylists for string[] order,
+                    //create array lists for string[] order,
                     //for comparing candies inside the inventory,
                     //for candies to be removed from the inventory
                     ArrayList<Candy> requiredCandies = createCandyOrders();
@@ -197,18 +195,18 @@ public class House{
                     }
 
                     this.isAccomplished = true; //House is complete
-                    System.out.println("Order complete! Gained " + toBeCollectedXP + " XPs!");
+                    houseMessages.successfulDelivery();
                     isSuccessful = true;
                 }
                 else{
                     //Walks pass by the house only
-                    System.out.println("You chose not to deliver.");
+                	houseMessages.cancelledDeliver();
                     isSuccessful = false;
                 }
             }
             else{
                 //insufficient candies
-                System.out.println("Order cannot be delivered. Please collect more candies.");
+            	houseMessages.insufficientCandies();
                 isSuccessful = false;
             }
         }
@@ -238,10 +236,5 @@ public class House{
     
     public int getRank(){
         return introduced_At_Rank;
-    }
-    
-    
-    
-    
-    
+    }  
 }
