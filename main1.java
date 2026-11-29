@@ -9,10 +9,9 @@ public class main1{
 		Coordinates playerPos = new Coordinates(7,7);
 		Inventory p1_inventory = new Inventory();
 		
+		
 		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
-		
 		PlayerFrame p1_playerInfoWindow = new PlayerFrame(player);
-		
 		
 
 		// empty arrays: no houses or factories yet, so every tile is a normal tile
@@ -161,36 +160,41 @@ public class main1{
 
 		
 		ViewOrders p1_viewOrders = new ViewOrders(houses);
-		
 		ViewOrdersFrame p1_viewOrdersFrame = new ViewOrdersFrame(p1_viewOrders, player);
+		
+		SearchCandies p1_searchCandies = new SearchCandies(factories);
+		SearchCandiesFrame p1_searchCandiesFrame = new SearchCandiesFrame(p1_searchCandies, player);
+		
+		
+		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow);
+		p1_mainMenu.openMenu();//DEBUGGING
+		
 		
 		//create object for playerHome
 		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
 		
 		WorldGridPanel worldGrid = new WorldGridPanel(grid);
 		
-		JFrame frame = new JFrame("Grid test");
-		
+		JFrame frame = new JFrame("Travel");
 		
 		FactoryGridPanel[] factoryPanels = new FactoryGridPanel[factories.length];
 		
 		for(int i = 0; i < factories.length; i++) {
-			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory, p1_inventoryWindow);
+			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
 		}
-		
-		
-		
 	
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
-				houses, factories, factoryPanels, p1_inventory, p1_playerInfoWindow, p1_viewOrdersFrame)); //added player window + VIEW ORDERS DEBUGGING PURPOSES
+				houses, factories, factoryPanels, p1_inventory));
 		
+		worldGrid.setPlayerAt(7, 7);
 		worldGrid.setTilesAt(0);
+		
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.add(worldGrid);
 		frame.pack();                            // sizes the window to the panel
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);
 		
-		worldGrid.setPlayerAt(7, 7);
+		
 	}
 }
