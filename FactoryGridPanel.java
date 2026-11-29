@@ -18,7 +18,6 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 	private JButton exitButton;			//button for exiting the factory
 	private FactoryGrid factoryGrid;
 	private Inventory inventory;
-	private InventoryFrame inventoryFrame; //for debugging
 	private int currentRank;
 	
 //constructor
@@ -29,11 +28,10 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 * @param factoryGrid
 * @param inventory
 */
-	public FactoryGridPanel(FactoryGrid factoryGrid, Inventory inventory, InventoryFrame inventoryFrame) {
+	public FactoryGridPanel(FactoryGrid factoryGrid, Inventory inventory) {
 		this.setTitle("Factory Grid");	//title of the factory grid panel
 		this.factoryGrid = factoryGrid;
 		this.inventory = inventory;
-		this.inventoryFrame = inventoryFrame;
 		
 		this.setLayout(new BorderLayout());
 		this.add(buildTileGrid(), BorderLayout.CENTER);
@@ -238,8 +236,6 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		else {
 			JOptionPane.showMessageDialog(this, "Inventory is full.");
 		}
-		
-		inventoryFrame.openInventory();
 		return pickedUp;
 	}
 	
@@ -260,7 +256,6 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 		}
 		
 		refreshTiles();
-		inventoryFrame.openInventory();
 		
 		if(pickedUp) {
 			askToContinue();

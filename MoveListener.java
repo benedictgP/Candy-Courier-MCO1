@@ -12,13 +12,10 @@ public class MoveListener implements KeyListener{
     private Factory[] factories;
 	private Inventory inventory;
 	private FactoryGridPanel[] factoryGridPanel;
-	private PlayerFrame playerInfoFrame;
-	private ViewOrdersFrame viewOrdersFrame;
 	
 	public MoveListener(Coordinates playerPos, Rank rank, Player player, 
 						WorldGridPanel panel, PlayerHome playerHome, Grid grid,
-						House[] houses, Factory[] factories, FactoryGridPanel[] factoryGridPanel, Inventory inventory, 
-						PlayerFrame playerInfoFrame, ViewOrdersFrame viewOrdersFrame){ //DEBUGGING DELETE UNECCESSARY
+						House[] houses, Factory[] factories, FactoryGridPanel[] factoryGridPanel, Inventory inventory){
 		this.playerPos = playerPos;
 		this.rank = rank;
 		this.player = player;
@@ -29,8 +26,6 @@ public class MoveListener implements KeyListener{
 		this.factories = factories;
 		this.factoryGridPanel = factoryGridPanel;
 		this.inventory = inventory;
-		this.playerInfoFrame = playerInfoFrame;
-		this.viewOrdersFrame = viewOrdersFrame;
 	}
 	
 	//this is the only method of KeyListener used
@@ -60,19 +55,11 @@ public class MoveListener implements KeyListener{
 					panel.setTilesAt(rank.getRank());	//redraw the map
 					
 					//for debugging purposes
-					
-				
-					viewOrdersFrame.viewOrdersFrame();
-					
 					System.out.println("Current Rank:" + player.getStarRank());
 					System.out.println("Current XP:" + player.getXp().getTotalXP());
 					System.out.println("Current Inventory capacity: " + inventory.getTotalCapacity());
 					
-					System.out.println("Day " + player.getDayNumb() + " begins!");
-					
-					playerInfoFrame.viewPlayerInfoFrame();
-					
-					
+					System.out.println("Day " + player.getDayNumb() + " begins!");	
 				}
 			}
 			else if(grid.houseAt(position[0], position[1]) != -1) {
