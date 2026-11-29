@@ -1,16 +1,13 @@
-import java.awt.datatransfer.SystemFlavorMap;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
-
 public class Coordinates{
     //store the coordinates in 2d arrays
     private int[] position; 
     private static final int MIN_COORD = 0; 
     private static final int MAX_COORD = 14;
-    
+    private CoordinatesMessage message;
     
     public Coordinates(int... position){
         this.position = position; 
+        this.message = new CoordinatesMessage();
     }
     
     //will be used for player coordinate, houses coordinates
@@ -56,6 +53,7 @@ public class Coordinates{
         int tempCol = position[1];
         boolean isMoved = false;    //for checking later in adding steps
         boolean isDiagonal = false;	//checker if the move is diagonal
+        boolean isValidKey = true;
         
         switch(key){
             case 'W':
@@ -91,30 +89,27 @@ public class Coordinates{
                 isDiagonal = true;	//set to true if clicked
                 break;
             default:
-                System.out.println("Invalid move.");
-        }
-        
-        //checks if the diagonal move is valid (based on currentRank)
-        if(isDiagonal && (currentRank < requiredRank)) {
-        	//if false, revert the temp back to the last position
-        	System.out.print("Not yet rank 3 above");
-        	tempRow = position[0];
-        	tempCol = position[1];
+            	message.invalidMove();
+            	isValidKey = false;
         }
         
         //to check that player's coordinates changed
         boolean isChanged = tempRow != position[0] || tempCol != position[1];
 
-        //updates coordinates if valid
-        //checks if player hit bounds (either the rank limits or grid border)
-        if(isChanged && isValidMove(tempRow, tempCol, currentRank)){
-            position[0] = tempRow;
-            position[1] = tempCol;
-            isMoved = true;
-            System.out.println("Moved successfully to: [" + position[0] + ", " + position[1] + "]");
-        }else{
-            System.out.println("Already hit the rank limitations/grid border.");
+        //check first if player clicked correct keys
+        if(isValidKey) {
+            if(isDiagonal && (currentRank < requiredRank)){		//if player made a diagonal move and rank < 3
+            	message.insufficientRank();
+            }else if(isChanged && isValidMove(tempRow, tempCol, currentRank)){
+                position[0] = tempRow;
+                position[1] = tempCol;
+                isMoved = true;
+            }
+            else{
+            	message.invalidDestination();
+            }
         }
+        
 
         return isMoved;
     }
