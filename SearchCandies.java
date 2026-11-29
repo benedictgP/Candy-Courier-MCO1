@@ -8,30 +8,8 @@ public class SearchCandies{
  * @param factories
  */
     public SearchCandies(Factory[] factories){
-        this.factories = factories;
-        
+        this.factories = factories; 
     }
-
-    /*public void searchInterface(int currentRank){
-        System.out.println("Please choose a candy (number):");
-        System.out.println("1. Candy corn");
-        System.out.println("2. Gummy");
-        System.out.println("3. Lollipop");
-        System.out.println("4. Marshmallow");
-        System.out.println("5. Pastillas");
-        System.out.println("6. Yema");
-        System.out.println("7. Polvoron");
-        System.out.println("8. Candy cane");
-        System.out.print("Choice: ");
-        int choice = sc.nextInt();
-
-        if(choice >= 1 && choice <= 8){
-            Candy selectedCandy = candies[choice - 1];
-            checkFactories(selectedCandy.getName(), currentRank);
-        }else{
-            System.out.println("Invalid option.");
-        }
-    }*/
 
 /**
   * 
