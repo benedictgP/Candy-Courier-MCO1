@@ -1,16 +1,18 @@
 import java.util.*;
 
 public class SearchCandies{
-    Scanner sc = new Scanner(System.in);
     private Factory[] factories;
-    private Candy[] candies;
-
-    public SearchCandies(Factory[] factories, Candy[] candies){
+    
+/**
+ * 
+ * @param factories
+ */
+    public SearchCandies(Factory[] factories){
         this.factories = factories;
-        this.candies = candies;
+        
     }
 
-    public void searchInterface(int currentRank){
+    /*public void searchInterface(int currentRank){
         System.out.println("Please choose a candy (number):");
         System.out.println("1. Candy corn");
         System.out.println("2. Gummy");
@@ -29,11 +31,17 @@ public class SearchCandies{
         }else{
             System.out.println("Invalid option.");
         }
-    }
+    }*/
 
-    public void checkFactories(String name, int currentRank){
-        //initialize to false first
-        boolean isFound = false;
+/**
+  * 
+  * @param name
+  * @param currentRank
+  * @return
+  */
+    public ArrayList<String> checkFactories(String name, int currentRank){
+        
+    	ArrayList<String> candyResults = new ArrayList<String>();
 
         //call the function that will determine number of
         //current available factories
@@ -49,37 +57,35 @@ public class SearchCandies{
                     //obtain the coordinates of that factory
                     int[] position = factory.getCoordinates();
                     //print out the name and position
-                    System.out.println();
-                    System.out.println("Factory " + (i + 1) + " at (" + position[0] + ", " + position[1] + ")");
+                    
+                    candyResults.add(candy.getName());
+                    candyResults.add("Factory " + (i + 1) + " at (" + position[0] + ", " + position[1] + ")");
                 
                     //get the flavors(if there are any)
                     if(candy.getFlavors().size() == 0){
-                        System.out.println();
-                        System.out.println("No flavors available.");
+                    	candyResults.add("No flavors available.");
                     }
                     else{
-                        System.out.println();
-                        System.out.println("Available flavors: ");
-                        
-                        //print the flavors
+                    	candyResults.add("Available flavors: ");
+                    
                         for(int j = 0; j < candy.getFlavors().size(); j++){
-                            System.out.println("- " + candy.getFlavors().get(j));
-                        }
-                        System.out.println();
+                        	candyResults.add("- " + candy.getFlavors().get(j));
+                        } 
                     }
-                    isFound = true; //changed the boolean value;
+                    candyResults.add("");  //spacer
                 }
             }
         }
 
-        //no candies
-        if(!isFound){
-            System.out.println("No factory produces the chosen candy.");
-        }
+     
+        return candyResults;
     }
-
-    //checks the number of factories that can be searched
-    //based on the available/current rank
+/**
+ * Checks the number of factories that can be searched based on the available/current rank
+ * @param currentRank
+ * @return
+ */
+    
     public int searchableFactories(int currentRank){
         switch(currentRank){
             case 0:
