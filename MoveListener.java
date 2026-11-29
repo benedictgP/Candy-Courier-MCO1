@@ -1,6 +1,5 @@
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.util.*;
 
 public class MoveListener implements KeyListener{
 	private Coordinates playerPos;
@@ -8,7 +7,6 @@ public class MoveListener implements KeyListener{
 	private Player player;
 	private WorldGridPanel panel;
 	private PlayerHome playerHome;
-	private Scanner sc = new Scanner(System.in);
 	private Grid grid;
 	private House[] houses;
     private Factory[] factories;
@@ -51,15 +49,15 @@ public class MoveListener implements KeyListener{
 			player.addStep();
 			
 			if(playerHome.isPlayerHome(playerPos)) {
-				System.out.print("You are home. Call it a day? [Y/N]: ");
-				String answer = sc.nextLine().trim();
+				PlayerHomeMessage houseMessages = new PlayerHomeMessage();	//create a local variable of the houseMessages class
 				
-				if(answer.equalsIgnoreCase("Y")){
+				if(houseMessages.playerIsHome()){
 					rank.updRank(player.getXp());       //updates the rank value
 					player.setStarRank(rank.getRank()); //set the star rank of the player 
 					player.getXp().updNeededXP(rank);   //calculates the needed XP in order to level up to the next rank
 					inventory.updCapacity(rank);        //updates the capacity of the inventory
 					player.nextDay();
+					panel.setTilesAt(rank.getRank());	//redraw the map
 					
 					//for debugging purposes
 					
@@ -97,8 +95,6 @@ public class MoveListener implements KeyListener{
 
 	@Override
 	public void keyReleased(KeyEvent e) {
-		// TODO Auto-generated method stub
-		
+		// TODO Auto-generated method stub	
 	}
-
 }
