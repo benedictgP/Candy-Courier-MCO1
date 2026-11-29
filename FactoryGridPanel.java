@@ -256,7 +256,7 @@ public class FactoryGridPanel extends JFrame implements ActionListener{
 			pickedUp = inventory.accessInventory(chosen);
 		}
 		else {
-			JOptionPane.showMessageDialog(this, "Not enough space for all slected candies");
+			JOptionPane.showMessageDialog(this, "Not enough space for all selected candies");
 		}
 		
 		refreshTiles();
