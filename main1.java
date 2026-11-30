@@ -89,7 +89,7 @@ public class main1{
 		Factory f10 = new Factory("Factory10", 4, c_f10, p1_inventory);
 		Candy pastillasF10 = new Candy("Pastillas", "Pa", "Macapuno", "Pandan", "Jackfruit", "Durian");
 		Candy yemaF10 = new Candy("Yema", "Y", "Macapuno", "Pandan", "Jackfruit", "Durian");
-		Candy polvoronF10 = new Candy("Polvoron","Macapuno", "Pandan", "Jackfruit", "Durian");
+		Candy polvoronF10 = new Candy("Polvoron", "Po", "Macapuno", "Pandan", "Jackfruit", "Durian");
 		f10.setAvailableCandies(pastillasF10, yemaF10, polvoronF10);
 
 		Factory[] factories = {f1, f2, f3, f4, f5, f6, f7, f8, f9, f10};
@@ -179,20 +179,19 @@ public class main1{
 		for(int i = 0; i < factories.length; i++) {
 			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
 		}
-		QuitGame quitGame = new QuitGame(player);
+		Leaderboard leaderboard = new Leaderboard("leaderboard.txt");
+		
+		QuitGame quitGame = new QuitGame(player, leaderboard);
+		
+		EndGame endGame = new EndGame(player, houses, leaderboard);
 		
 		//to check first only
 		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, travelFrame, quitGame);
 		
 		WorldGridPanel worldGrid = new WorldGridPanel(grid, p1_mainMenu);	//the main panel for the world grid
 		
-		//to check first only
-		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, travelFrame);
-		
-		WorldGridPanel worldGrid = new WorldGridPanel(grid, p1_mainMenu);	//the main panel for the world grid
-		
 		travelFrame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
-				houses, factories, factoryPanels, p1_inventory));
+				houses, factories, factoryPanels, p1_inventory, endGame));
 		
 		worldGrid.setPlayerAt(7, 7);
 		worldGrid.setTilesAt(0);
