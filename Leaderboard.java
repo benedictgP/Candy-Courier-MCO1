@@ -107,4 +107,26 @@ public class Leaderboard {
 		}
 		return true;
 	}
+	
+	//save the player's details
+	public boolean savePlayer(Player player) {
+		boolean success = false;
+		
+		//if readLeaderboard is successful, it will add the player's data
+		//and then, it will try to write it, if it succeeds, then player's data is written
+		if(readLeaderboard()) {
+			LeaderboardEntry entry = new LeaderboardEntry(
+				player.getName(),
+				player.getStarRank(),
+				player.getDayNumb(),
+				player.getTotalSteps());
+			
+			addEntry(entry);
+			sortLeaderboard();
+			
+			success = writeLeaderboard();
+		}
+		
+		return success;
+	}
 }
