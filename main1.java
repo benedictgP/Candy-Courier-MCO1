@@ -13,7 +13,6 @@ public class main1{
 		Coordinates playerPos = new Coordinates(7,7);
 		Inventory p1_inventory = new Inventory();
 		
-		
 		InventoryFrame p1_inventoryWindow = new InventoryFrame(p1_inventory);
 		PlayerFrame p1_playerInfoWindow = new PlayerFrame(player);
 		
@@ -173,7 +172,7 @@ public class main1{
 		//create object for playerHome
 		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
 		
-		JFrame frame = new JFrame("Travel");	//create the variable/object for the world grid/travel option
+		JFrame travelFrame = new JFrame("Travel");	//create the variable/object for the world grid/travel option
 		
 		FactoryGridPanel[] factoryPanels = new FactoryGridPanel[factories.length];
 		
@@ -182,20 +181,23 @@ public class main1{
 		}
 		
 		//to check first only
-		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, frame);
+		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, travelFrame);
 		
 		WorldGridPanel worldGrid = new WorldGridPanel(grid, p1_mainMenu);	//the main panel for the world grid
 		
-		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
+		travelFrame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
 				houses, factories, factoryPanels, p1_inventory));
 		
 		worldGrid.setPlayerAt(7, 7);
 		worldGrid.setTilesAt(0);
 		
-		frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//only hides the world grid, not permanently close it
-		frame.add(worldGrid);
-		frame.pack();                            // sizes the window to the panel
-		frame.setLocationRelativeTo(null);
-		frame.setVisible(true);
+		travelFrame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//only hides the world grid, not permanently close it
+		travelFrame.add(worldGrid);
+		travelFrame.pack();                            // sizes the window to the panel
+		travelFrame.setLocationRelativeTo(null);
+		
+		travelFrame.setVisible(true); 							//after entering the name, travel frame is automatically opened 
+		p1_mainMenu.openMenu();                                 //after entering the name, main menu is automatically opened
+		p1_playerInfoWindow.playerDateUpdate(player.getDayNumb());  //after entering the name, travel day number is presented
 	}
 }
