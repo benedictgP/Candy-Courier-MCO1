@@ -1,10 +1,13 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class DrawWorldGrid extends JPanel{
+public class DrawWorldGrid extends JPanel implements ActionListener{
 	private static final int SIZE = 15;	//15x15 grid size
 	private JLabel[][] tiles = new JLabel[SIZE][SIZE];	//treat the tiles as 2d labels
 	private Grid grid;
+	private MainMenu mainMenu;		//added main menu variable
 	
 	//import the tiles
 	//import the grassTile
@@ -44,8 +47,10 @@ public class DrawWorldGrid extends JPanel{
 	private ImageIcon factoryX = new ImageIcon("FactoryX.png");
 	
 	//grid is passed, will contain the coordinates
-	public DrawWorldGrid(Grid grid){
+	public DrawWorldGrid(Grid grid, MainMenu mainMenu){
 		this.grid = grid;
+		this.mainMenu = mainMenu;
+		
 		this.setLayout(new BorderLayout());
 		this.add(createWorldGrid(), BorderLayout.CENTER);
 		this.add(createBottomPanel(), BorderLayout.SOUTH);
@@ -97,6 +102,8 @@ public class DrawWorldGrid extends JPanel{
 		
 		exitButton.setFocusable(false);
 		exitButton.setPreferredSize(new Dimension(60, 20));
+		exitButton.addActionListener(this);		//add an action listener here for the button
+		
 		exitPanel.add(exitMessage);
 		exitPanel.add(exitButton);
 		
@@ -222,5 +229,13 @@ public class DrawWorldGrid extends JPanel{
 				}
 			}
 		}
+	}
+
+	//catches the action (once button is clicked)
+	//closes the world grid, and open up the main menu
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		SwingUtilities.getWindowAncestor(this).setVisible(false);
+		mainMenu.openMenu();
 	}
 }
