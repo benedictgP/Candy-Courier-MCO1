@@ -7,13 +7,10 @@ import java.awt.event.ActionListener;
 import javax.swing.*;
 
 public class NameBootUpWindow extends JFrame implements ActionListener{
-    
-	//use JDialog instead of JFrame to pass the name to main
-	
     private JButton button;
     private JTextField inputField;
 	
-    NameBootUpWindow(){
+    public NameBootUpWindow(){
     	
     	this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
     	this.setLayout(new FlowLayout());
