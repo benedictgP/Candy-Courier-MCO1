@@ -1,7 +1,7 @@
 import javax.swing.JOptionPane;
 
 public class PlayerHomeMessage {
-	public boolean playerIsHome() {
+	public boolean playerIsHome(){
 		int choice = JOptionPane.showConfirmDialog(null,
 				"You are home. Call it a day?", 
 				"You're home!", 
@@ -9,4 +9,6 @@ public class PlayerHomeMessage {
 		//showConfirmDialog returns int value
 		return choice == JOptionPane.YES_OPTION;
 	}
+	
+	
 }
