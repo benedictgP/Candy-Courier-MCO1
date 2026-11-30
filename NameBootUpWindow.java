@@ -43,7 +43,7 @@ public class NameBootUpWindow extends JFrame implements ActionListener{
             //check if name provided is valid/not blank
             if(name.length() > 0) {
             	this.dispose();	//close the boot up window
-            	main1.startTheGame(name);	//pass the name to the main
+            	Main.startTheGame(name);	//pass the name to the main
             }
             
     	}
