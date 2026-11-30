@@ -179,6 +179,12 @@ public class main1{
 		for(int i = 0; i < factories.length; i++) {
 			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
 		}
+		QuitGame quitGame = new QuitGame(player);
+		
+		//to check first only
+		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, travelFrame, quitGame);
+		
+		WorldGridPanel worldGrid = new WorldGridPanel(grid, p1_mainMenu);	//the main panel for the world grid
 		
 		//to check first only
 		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, travelFrame);
