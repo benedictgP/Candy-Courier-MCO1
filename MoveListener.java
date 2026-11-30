@@ -12,10 +12,12 @@ public class MoveListener implements KeyListener{
     private Factory[] factories;
 	private Inventory inventory;
 	private FactoryGridPanel[] factoryGridPanel;
+	private EndGame endGame;	//a checker for every turn
 	
 	public MoveListener(Coordinates playerPos, Rank rank, Player player, 
 						WorldGridPanel panel, PlayerHome playerHome, Grid grid,
-						House[] houses, Factory[] factories, FactoryGridPanel[] factoryGridPanel, Inventory inventory){
+						House[] houses, Factory[] factories, FactoryGridPanel[] factoryGridPanel, 
+						Inventory inventory, EndGame endGame){
 		this.playerPos = playerPos;
 		this.rank = rank;
 		this.player = player;
@@ -26,6 +28,7 @@ public class MoveListener implements KeyListener{
 		this.factories = factories;
 		this.factoryGridPanel = factoryGridPanel;
 		this.inventory = inventory;
+		this.endGame = endGame;
 	}
 	
 	//this is the only method of KeyListener used
@@ -70,6 +73,7 @@ public class MoveListener implements KeyListener{
 				int factoryIndex = grid.factoryAt(position[0], position[1]);
 				factoryGridPanel[factoryIndex].enterFactory(rank.getRank(), player.getDayNumb());
 			}
+			endGame.endGame(); //checks if the game is already done
 		}
 	}
 
