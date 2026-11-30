@@ -1,10 +1,14 @@
 import javax.swing.*;
-import java.awt.event.KeyAdapter;
 
 public class main1{
 
 	public static void main(String[] args) {
-		Player player = new Player("migs", 0, 0, 1);	//temporary name
+		new NameBootUpWindow();	//get the name first of the player
+	}
+	
+	//runs the actual game, saves the player's name in the details portion
+	public static void startTheGame(String name) {
+		Player player = new Player(name, 0, 0, 1);	
 		Rank rank = new Rank();
 		Coordinates playerPos = new Coordinates(7,7);
 		Inventory p1_inventory = new Inventory();
@@ -166,35 +170,32 @@ public class main1{
 		SearchCandiesFrame p1_searchCandiesFrame = new SearchCandiesFrame(p1_searchCandies, player);
 		
 		
-		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow);
-		p1_mainMenu.openMenu();//DEBUGGING
-		
-		
 		//create object for playerHome
 		PlayerHome playerHome = new PlayerHome(new Coordinates(7,7));
 		
-		WorldGridPanel worldGrid = new WorldGridPanel(grid);
-		
-		JFrame frame = new JFrame("Travel");
+		JFrame frame = new JFrame("Travel");	//create the variable/object for the world grid/travel option
 		
 		FactoryGridPanel[] factoryPanels = new FactoryGridPanel[factories.length];
 		
 		for(int i = 0; i < factories.length; i++) {
 			factoryPanels[i] = new FactoryGridPanel(factories[i].getFactoryGrid(), p1_inventory);
 		}
-	
+		
+		//to check first only
+		MainMenu p1_mainMenu = new MainMenu(p1_searchCandiesFrame, p1_viewOrdersFrame, p1_inventoryWindow,  p1_playerInfoWindow, frame);
+		
+		WorldGridPanel worldGrid = new WorldGridPanel(grid, p1_mainMenu);	//the main panel for the world grid
+		
 		frame.addKeyListener(new MoveListener(playerPos, rank, player, worldGrid, playerHome, grid,
 				houses, factories, factoryPanels, p1_inventory));
 		
 		worldGrid.setPlayerAt(7, 7);
 		worldGrid.setTilesAt(0);
 		
-		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);	//only hides the world grid, not permanently close it
 		frame.add(worldGrid);
 		frame.pack();                            // sizes the window to the panel
 		frame.setLocationRelativeTo(null);
 		frame.setVisible(true);
-		
-		
 	}
 }
