@@ -4,9 +4,9 @@ public class QuitGame {
 	private Player player;
 	private Leaderboard leaderboard;
 	
-	public QuitGame(Player player) {
+	public QuitGame(Player player, Leaderboard leaderboard) {
 		this.player = player;
-		this.leaderboard = new Leaderboard("leaderboard.txt");
+		this.leaderboard = leaderboard;
 	}
 	
 	public void quitGame() {
@@ -18,32 +18,16 @@ public class QuitGame {
 		
 		if(choice == JOptionPane.YES_OPTION) {
 			
-			if(leaderboard.readLeaderboard()) {
-				//Create a record for the current player
-				LeaderboardEntry entry = new LeaderboardEntry(
-						player.getName(),
-						player.getStarRank(),
-						player.getDayNumb(),
-						player.getTotalSteps());
+			if(leaderboard.savePlayer(player)) {	//tries to save, read, and write player's data
+				//if all of those were successful, show a message that it was successful
 				
-				//add the player to the leaderboard
-				leaderboard.addEntry(entry);
-				
-				//sort the leaderboard
-				leaderboard.sortLeaderboard();
-				
-				if(leaderboard.writeLeaderboard()) {
-					JOptionPane.showMessageDialog(null, "Your data is recorded.");
-					
-					System.exit(0); //closes the entire program
-				}
-				else {
-					JOptionPane.showMessageDialog(null, "Unable to save the leaderboard.");
-				}
+				JOptionPane.showMessageDialog(null, "Your data is recorded.");
+				//close the program
+				System.exit(0);
 			}
 			else {
-				JOptionPane.showMessageDialog(null, "Unable to read leaderboard.");
-			}	
+				JOptionPane.showMessageDialog(null, "Unable to save the leaderboard.");
+			}
 		}
 	}
 }
