@@ -78,6 +78,13 @@ public class PlayerFrame extends JFrame implements ActionListener{
 		this.pack(); //resize to fit
 		this.setVisible(true);
 	}
+	
+/**
+ * Updates the player day number
+ */
+	public void playerDayUpdate(int day) {
+		JOptionPane.showMessageDialog(null, "Good Day! Today's Day " + day);
+	}
 
 /**
 * Handles the exit button

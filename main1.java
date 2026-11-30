@@ -198,6 +198,6 @@ public class main1{
 		
 		travelFrame.setVisible(true); 							//after entering the name, travel frame is automatically opened 
 		p1_mainMenu.openMenu();                                 //after entering the name, main menu is automatically opened
-		p1_playerInfoWindow.playerDateUpdate(player.getDayNumb());  //after entering the name, travel day number is presented
+		p1_playerInfoWindow.playerDayUpdate(player.getDayNumb());  //after entering the name, travel day number is presented
 	}
 }
