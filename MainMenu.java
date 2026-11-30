@@ -20,16 +20,18 @@ public class MainMenu extends JFrame implements ActionListener{
 	private ViewOrdersFrame viewOrdersFrame;
 	private InventoryFrame inventoryFrame;
 	private PlayerFrame playerFrame;
-
+	private QuitGame quitGame;
 	
 	public MainMenu(SearchCandiesFrame searchCandiesFrame, ViewOrdersFrame viewOrdersFrame, 
-					InventoryFrame inventoryFrame, PlayerFrame playerFrame, JFrame travelFrame){
+					InventoryFrame inventoryFrame, PlayerFrame playerFrame, JFrame travelFrame,
+					QuitGame quitGame){
 		
 		this.searchCandiesFrame = searchCandiesFrame;
 		this.viewOrdersFrame = viewOrdersFrame;
 		this.inventoryFrame = inventoryFrame;
 		this.playerFrame = playerFrame;
 		this.travelFrame = travelFrame;
+		this.quitGame = quitGame;
 		
 		this.setTitle("Candy Courier Main Menu");	
 		this.setLayout(new FlowLayout());
@@ -106,9 +108,7 @@ public class MainMenu extends JFrame implements ActionListener{
             
             
         }else if (e.getSource() == quitMenu) {
-    
-            System.exit(0); // Successfully closes the game window
-            //add txt output files
+    		quitGame.quitGame();
         }
 	}
 	
