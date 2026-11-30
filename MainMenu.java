@@ -16,13 +16,11 @@ public class MainMenu extends JFrame implements ActionListener{
 	private JMenuItem quitMenu;
 	private JLabel statement;
 	private JFrame travelFrame;	//the frame from main that was created (for world grid)
-	
-	//ADD NEEDED FRAMES FOR TRAVEL/WORLD GRID
 	private SearchCandiesFrame searchCandiesFrame;
 	private ViewOrdersFrame viewOrdersFrame;
 	private InventoryFrame inventoryFrame;
 	private PlayerFrame playerFrame;
-	//ADD FRAME FOR QUIT GAME
+
 	
 	public MainMenu(SearchCandiesFrame searchCandiesFrame, ViewOrdersFrame viewOrdersFrame, 
 					InventoryFrame inventoryFrame, PlayerFrame playerFrame, JFrame travelFrame){
@@ -78,7 +76,7 @@ public class MainMenu extends JFrame implements ActionListener{
 		
 		this.pack();
 		this.setLocationRelativeTo(null);
-		this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		this.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
 	}
 	
 	@Override
