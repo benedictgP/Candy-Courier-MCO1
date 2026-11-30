@@ -87,7 +87,7 @@ public class MainMenu extends JFrame implements ActionListener{
 		if (e.getSource() == travelMenu) {
             System.out.println("Travel clicked!");
             travelFrame.setVisible(true); //reopens the world grid
-            this.setVisible(false);		//closes the whole main menu
+            this.setEnabled(false);		//closes the whole main menu
             
         }else if (e.getSource() == searchCandiesMenu) {
             System.out.println("Search Candies clicked!");    
@@ -108,7 +108,7 @@ public class MainMenu extends JFrame implements ActionListener{
             
             
         }else if (e.getSource() == quitMenu) {
-    		quitGame.quitGame();
+        	quitGame.quitGame();
         }
 	}
 	

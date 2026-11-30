@@ -236,6 +236,9 @@ public class DrawWorldGrid extends JPanel implements ActionListener{
 	@Override
 	public void actionPerformed(ActionEvent e) {
 		SwingUtilities.getWindowAncestor(this).setVisible(false);
+		
+		//enable the main menu everytime exit button is clicked
+		mainMenu.setEnabled(true);
 		mainMenu.openMenu();
 	}
 }

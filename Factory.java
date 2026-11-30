@@ -3,7 +3,6 @@ import java.util.Scanner;
 
 public class Factory{
 	private String name;
-	private int introduced_At_Rank;
 	private Coordinates coordinates;
 	private ArrayList<Candy> availableCandies;
 	private FactoryGrid factoryGrid;
@@ -11,7 +10,6 @@ public class Factory{
 
 	public Factory(String name, int introduced_At_Rank, Coordinates coordinates, Inventory inventory){
 		this.name = name;
-		this.introduced_At_Rank = introduced_At_Rank;
 		this.coordinates = coordinates;
 		this.inventory = inventory;
 		this.availableCandies = new ArrayList<Candy>();

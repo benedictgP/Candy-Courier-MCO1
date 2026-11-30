@@ -1,12 +1,8 @@
 public class PlayerHome{
     private Coordinates coordinates;
-    private boolean isEndOfDay;
-    private boolean isPlayerMoved;
 
     public PlayerHome(Coordinates coordinates){
         this.coordinates = coordinates;
-        this.isEndOfDay = false;
-        this.isPlayerMoved = false;
     }
 
     public int[] getCoordinates(){

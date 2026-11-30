@@ -5,7 +5,6 @@ public class House{
     private ArrayList<Candy> candyOrders;
     private boolean isAccomplished;
     private Coordinates coordinates;
-    private final Inventory inventory;
     private int toBeCollectedXP;
     private int introduced_At_Rank;
     private char houseID;
@@ -16,7 +15,6 @@ public class House{
         this.isAccomplished = false;   //once completed, the house will not be accessible
         this.coordinates = coordinates;
         this.toBeCollectedXP = toBeCollectedXP;
-        this.inventory = inventory;
         this.introduced_At_Rank= introduced_At_Rank;
         this.houseID = houseID;
     }

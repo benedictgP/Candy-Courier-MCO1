@@ -31,6 +31,20 @@ public class MoveListener implements KeyListener{
 		this.endGame = endGame;
 	}
 	
+	
+	private boolean isFactoryOpen() {
+		boolean open = false; //initialized to false, factory is not open
+		
+		for(int i = 0; i < factoryGridPanel.length && !open; i++) {
+			//if any of the factory grid is open, set open to true
+			if(factoryGridPanel[i].isVisible()) {
+				open = true;
+			}
+		}
+		
+		return open;
+	}
+	
 	//this is the only method of KeyListener used
 	//for letter keys
 	@Override
@@ -41,7 +55,7 @@ public class MoveListener implements KeyListener{
 		//check if the player moved or not
 		//also checks if player's move is valid
 		//done before updating the playerLabel
-		if(playerPos.playerMove(key, rank.getRank(), 3)) {
+		if(!isFactoryOpen() && playerPos.playerMove(key, rank.getRank(), 3)) {
 			int[] position = playerPos.getPosition();
 			panel.setPlayerAt(position[0], position[1]);
 			player.addStep();
