@@ -13,10 +13,10 @@ public class WorldGridPanel extends JPanel{
 	private DrawWorldGrid worldGrid;	//have a variable of the grid layer
 	private JLabel playerLayer;	//variable for the player layer
 	
-	public WorldGridPanel(Grid grid){	//grid
+	public WorldGridPanel(Grid grid, MainMenu mainMenu){	//grid
 		this.setPreferredSize(new Dimension(FULLSIZE, FULLSIZE + GUIDE_HEIGHT));	//750 x 810 pixels
 		
-		worldGrid = new DrawWorldGrid(grid);
+		worldGrid = new DrawWorldGrid(grid, mainMenu);
 		worldGrid.setBounds(0, 0, FULLSIZE, FULLSIZE + GUIDE_HEIGHT);	//for the world grid
 		
 		//set the playerIcon as the playerLabel
@@ -39,4 +39,5 @@ public class WorldGridPanel extends JPanel{
 																	//makes it positioned at center (7,7)
 	}
 }
+
 
