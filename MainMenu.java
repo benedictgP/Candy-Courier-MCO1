@@ -15,6 +15,7 @@ public class MainMenu extends JFrame implements ActionListener{
 	private JMenuItem infoMenu;
 	private JMenuItem quitMenu;
 	private JLabel statement;
+	private JFrame travelFrame;	//the frame from main that was created (for world grid)
 	
 	//ADD NEEDED FRAMES FOR TRAVEL/WORLD GRID
 	private SearchCandiesFrame searchCandiesFrame;
@@ -24,12 +25,13 @@ public class MainMenu extends JFrame implements ActionListener{
 	//ADD FRAME FOR QUIT GAME
 	
 	public MainMenu(SearchCandiesFrame searchCandiesFrame, ViewOrdersFrame viewOrdersFrame, 
-					InventoryFrame inventoryFrame, PlayerFrame playerFrame){
+					InventoryFrame inventoryFrame, PlayerFrame playerFrame, JFrame travelFrame){
 		
 		this.searchCandiesFrame = searchCandiesFrame;
 		this.viewOrdersFrame = viewOrdersFrame;
 		this.inventoryFrame = inventoryFrame;
 		this.playerFrame = playerFrame;
+		this.travelFrame = travelFrame;
 		
 		this.setTitle("Candy Courier Main Menu");	
 		this.setLayout(new FlowLayout());
@@ -84,7 +86,8 @@ public class MainMenu extends JFrame implements ActionListener{
 		//create actions for each main menu options
 		if (e.getSource() == travelMenu) {
             System.out.println("Travel clicked!");
-            
+            travelFrame.setVisible(true); //reopens the world grid
+            this.setVisible(false);		//closes the whole main menu
             
         }else if (e.getSource() == searchCandiesMenu) {
             System.out.println("Search Candies clicked!");    
